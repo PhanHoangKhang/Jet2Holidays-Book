@@ -1,4 +1,3 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/sn4HlWYG)
 ## Overview
 
 Jet2Holidays Bookstore is an online bookstore designed for customers, especially students and lecturers in universities who want a simple and smooth shopping experience. The platform allows users to easily browse books, search by title or category, view detailed information, add items to a shopping cart, and complete their purchases through a clear and user-friendly interface.
@@ -78,9 +77,9 @@ cd Jet2Holidays
 npm install
 ```
 ### 3. Environment Variables
-Create a .env file in the Jet2Holidays directory and add these variables to run the website locally:
+Create a .env file in the Jet2Holidays directory and add these variables to run the website locally (Do not commit this file):
 ```bash
-PORT = 
+PORT = 3000
 
 SESSION_SECRET = 
 
