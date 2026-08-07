@@ -77,7 +77,7 @@ cd Jet2Holidays
 npm install
 ```
 ### 3. Environment Variables
-Create a .env file in the Jet2Holidays directory and add these variables to run the website locally (Do not commit this file):
+Create a .env file in the Jet2Holidays directory (Do not commit this file) and add these variables to run the website locally:
 ```bash
 PORT = 3000
 
