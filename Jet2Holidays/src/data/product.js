@@ -1,0 +1,20 @@
+export const products = [
+    {id: 1, title: "Atomic Habits", price: 200000, image: "/assets/atomic-habit.png", author: "James Clear", category: "Productivity"},
+    {id: 2, title: "101 Essays", price: 200000, image: "/assets/101.png", author: "Brianna Wiest", category: "Self-help"},
+    {id: 3, title: "The Power of Habit", price: 150000, image: "/assets/powerOfHabit.png", author: "Charles Duhigg", category: "Psychology"},
+    {id: 4, title: "Deep Work", price: 300000, image: "/assets/deepWork.png", author: "Cal Newport", category: "Productivity"},
+    {id: 5, title: "The Subtle Art", price: 200000, image: "/assets/subtleArt.png", author: "Mark Manson", category: "Self-help"},
+    {id: 6, title: "The psychology of money", price: 250000, image: "/assets/money.png", author: "Morgan Housel", category: "Finance"},
+    {id: 7, title: "Rich Dad Poor Dad", price: 180000, image: "/assets/richDad.png", author: "Robert Kiyosaki", category: "Finance"},
+    {id: 8, title: "Thinking, Fast and Slow", price: 260000, image: "/assets/thinkingFastSlow.png", author: "Daniel Kahneman", category: "Psychology"},
+    {id: 9, title: "Sapiens", price: 320000, image: "/assets/sapiens.png", author: "Yuval Noah Harari", category: "History"},
+    {id: 10, title: "The Lean Startup", price: 210000, image: "/assets/leanStartup.png", author: "Eric Ries", category: "Business"},
+    {id: 11, title: "Grit", price: 240000, image: "/assets/grit.png", author: "Angela Duckworth", category: "Psychology"},
+    {id: 12, title: "Can't Hurt Me", price: 280000, image: "/assets/cantHurtMe.png", author: "David Goggins", category: "Self-help"},
+    {id: 13, title: "Make Time", price: 190000, image: "/assets/makeTime.png", author: "Jake Knapp & John Zeratsky", category: "Productivity"},
+    {id: 14, title: "Zero to One", price: 250000, image: "/assets/zeroToOne.png", author: "Peter Thiel", category: "Business"},
+    {id: 15, title: "The 48 Laws of Power", price: 350000, image: "/assets/48Laws.png", author: "Robert Greene", category: "Self-help"},
+    {id: 16, title: "Outliers", price: 200000, image: "/assets/outliers.png", author: "Malcolm Gladwell", category: "Psychology"},
+    {id: 17, title: "The 4-Hour Workweek", price: 300000, image: "/assets/4HourWorkweek.png", author: "Tim Ferriss", category: "Productivity"},
+    {id: 18, title: "The Mountain Is You", price: 200000, image: "/assets/mountainYou.png", author: "Brianna Wiest", category: "Self-help"}
+];

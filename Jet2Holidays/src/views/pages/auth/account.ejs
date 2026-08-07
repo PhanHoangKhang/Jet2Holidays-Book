@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - Jet2Holidays Bookstore</title>
+
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/account.css">
+</head>
+<body>
+
+<!-- Navbar Include -->
+  <%- include('../../components/navbar.ejs') %>
+<main>
+<div class="account-container">
+
+    <h1>My Account</h1>
+
+    <div class="breadcrumb">
+          <ul>
+            <li>
+              <a href="/">
+                <img src="/assets/home.png">
+                <strong>Home</strong>
+              </a>
+            </li>
+            <li>My Account</li>
+          </ul>
+    </div>
+
+    <div class="account-card">
+
+        <div class="profile-left">
+
+            <!-- AVATAR -->
+            <div class="avatar-circle">
+                <% if (user.avatar) { %>
+                    <img
+                        src="<%= user.avatar %>"
+                        alt="avatar"
+                        id="avatar-preview"
+                        class="avatar-img"
+                    />
+                <% } else { %>
+                    <span id="avatar-preview">
+                        <%= user.username.trim().charAt(0).toUpperCase() %>
+                    </span>
+                <% } %>
+            </div>
+
+            <!-- UPLOAD FORM -->
+            <form
+                action="/auth/avatar"
+                method="POST"
+                enctype="multipart/form-data"
+                class="avatar-form"
+            >
+                <input
+                    type="file"
+                    name="avatar"
+                    id="avatar-input"
+                    accept="image/*"
+                    hidden
+                    required
+                />
+
+                <button
+                    type="button"
+                    class="change-avatar-btn"
+                    onclick="document.getElementById('avatar-input').click()"
+                >
+                    Change Avatar
+                </button>
+
+                <button
+                    type="submit"
+                    class="avatar-save-btn"
+                    hidden
+                >
+                    Save Avatar
+                </button>
+            </form>
+
+            <p class="full-name"><%= user.username %></p>
+            <p class="role-tag"><%= user.role %></p>
+        </div>
+
+        <div class="profile-right">
+            <h2>Account Details</h2>
+
+            <div class="detail-row">
+                <span>Email:</span>
+                <p><%= user.email %></p>
+            </div>
+
+            <div class="detail-row">
+                <span>Password:</span>
+                <a href="/auth/reset-password" class="changePassword">Change</a>
+            </div>
+
+            <div class="detail-row">
+                <span>User ID:</span>
+                <p><%= user._id %></p>
+            </div>
+
+            <div class="detail-row">
+                <span>Username:</span>
+                <p><%= user.username %></p>
+            </div>
+
+            <div class="detail-row">
+                <span>Description:</span>
+                <p><%= user.description %></p>
+            </div>
+
+            <button id="edit-info-btn" class="edit-btn">Edit Information</button>
+            <button id="delete-account-btn" class="delete-btn">Delete Account</button>
+            
+
+        </div>
+    </div>
+     <%- include('../../components/logOutModal.ejs') %>
+     <%- include('../../components/updateaccount.ejs') %>
+     <%- include('../../components/deleteAccountModal.ejs') %>
+</div>
+</main>
+
+<!-- Footer Include -->
+  <%- include('../../components/footer.ejs') %>
+  <script src="/js/logOutModal.js"></script>
+  <script src="/js/toggleNavbar.js"></script>
+  <script>
+    const input = document.getElementById("avatar-input");
+    const preview = document.getElementById("avatar-preview");
+    const saveBtn = document.querySelector(".avatar-save-btn");
+
+    if (input) {
+        input.addEventListener("change", () => {
+            const file = input.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = () => {
+            if (preview.tagName === "IMG") {
+                preview.src = reader.result;
+            } else {
+                const img = document.createElement("img");
+                img.src = reader.result;
+                img.id = "avatar-preview";
+                img.className = "avatar-img";
+                preview.replaceWith(img);
+            }
+            saveBtn.hidden = false;
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+  </script>
+</body>
+</html>

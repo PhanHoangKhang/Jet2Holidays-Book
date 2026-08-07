@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jet2Holidays Bookstore</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/css/account.css">
+    <link rel="stylesheet" href="/css/admin/adminHeader.css">
+</head>
+<body>
+    <%- include('../../components/adminHeader.ejs') %>
+    <main>
+        <a href="/admin/account-manage"><-- Back</a>
+        <div class="account-container">
+            <h1>User Account Detail:</h1>
+            <div class="account-card">
+
+                <div class="profile-left">
+                    <!-- AVATAR -->
+                    <div class="avatar-circle">
+                        <% if (user.avatar) { %>
+                            <img
+                                src="<%= user.avatar %>"
+                                alt="avatar"
+                                id="avatar-preview"
+                                class="avatar-img"
+                            />
+                        <% } else { %>
+                            <span id="avatar-preview">
+                                <%= user.username.trim().charAt(0).toUpperCase() %>
+                            </span>
+                        <% } %>
+                    </div>
+                    <p class="role-tag"><%= user.role %></p>
+                </div>
+
+                <div class="profile-right">
+                    <h2>Account Details</h2>
+
+                    <div class="detail-row">
+                        <span>Email:</span>
+                        <p><%= user.email %></p>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>User ID:</span>
+                        <p><%= user._id %></p>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Username:</span>
+                        <p><%= user.username %></p>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Description:</span>
+                        <p><%= user.description %></p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

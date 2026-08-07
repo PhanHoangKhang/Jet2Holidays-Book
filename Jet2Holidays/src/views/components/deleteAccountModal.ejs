@@ -1,0 +1,180 @@
+<!-- Delete Account Modal -->
+<div id="delete-account-modal" class="modal" style="display: none;">
+    <div class="modal-content" style="max-width: 500px; padding: 30px;">
+        <span class="close" id="close-delete-modal" style="font-size: 28px; font-weight: bold; color: #aaa; cursor: pointer; float: right;">&times;</span>
+        
+        <h2 style="color: #e74c3c; margin-bottom: 20px; clear: both;">Delete Account</h2>
+        
+        <div class="warning-message" style="background: #fff3cd; border: 1px solid #ffc107; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+            <strong style="color: #856404;">⚠️ Warning:</strong>
+            <p style="color: #856404; margin-top: 10px; margin-bottom: 0;">This action cannot be undone. All your data will be permanently deleted including:</p>
+            <ul style="margin-top: 10px; padding-left: 20px; color: #856404;">
+                <li>Personal information</li>
+                <li>Order history</li>
+                <li>Forum posts and discussions</li>
+                <li>Reviews and ratings</li>
+            </ul>
+        </div>
+
+        <form id="delete-account-form">
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label for="delete-password" style="display: block; margin-bottom: 8px; font-weight: 600;">Enter your password to confirm:</label>
+                <input 
+                    type="password" 
+                    id="delete-password" 
+                    name="password" 
+                    required 
+                    style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px;"
+                    placeholder="Enter your password"
+                />
+                <span id="password-error" style="color: #e74c3c; font-size: 12px; display: none; margin-top: 5px;">Incorrect password</span>
+            </div>
+
+            <div class="modal-actions" style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 25px;">
+                <button 
+                    type="button" 
+                    id="cancel-delete-btn" 
+                    class="btn-secondary" 
+                    style="padding: 10px 20px; background: #95a5a6; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: 600;"
+                >
+                    Cancel
+                </button>
+                <button 
+                    type="submit" 
+                    id="confirm-delete-btn" 
+                    class="btn-danger" 
+                    style="padding: 10px 20px; background: #e74c3c; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: 600;"
+                >
+                    Delete My Account
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    #delete-account-modal .modal-content {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+    
+    #delete-account-modal .btn-secondary:hover {
+        background: #7f8c8d;
+    }
+    
+    #delete-account-modal .btn-danger:hover {
+        background: #c0392b;
+    }
+
+    #delete-account-modal .btn-danger:disabled {
+        background: #e0e0e0;
+        color: #999;
+        cursor: not-allowed;
+    }
+
+    #delete-account-modal .close:hover {
+        color: #000;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const deleteAccountBtn = document.getElementById('delete-account-btn');
+        const deleteAccountModal = document.getElementById('delete-account-modal');
+        const closeDeleteModal = document.getElementById('close-delete-modal');
+        const cancelDeleteBtn = document.getElementById('cancel-delete-btn');
+        const deleteAccountForm = document.getElementById('delete-account-form');
+        const passwordInput = document.getElementById('delete-password');
+        const passwordError = document.getElementById('password-error');
+        const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+
+        // Open modal
+        if (deleteAccountBtn) {
+            deleteAccountBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                deleteAccountModal.style.display = 'flex';
+                passwordInput.value = '';
+                passwordError.style.display = 'none';
+            });
+        }
+
+        // Close modal functions
+        const closeModal = () => {
+            deleteAccountModal.style.display = 'none';
+            passwordInput.value = '';
+            passwordError.style.display = 'none';
+        };
+
+        if (closeDeleteModal) {
+            closeDeleteModal.addEventListener('click', closeModal);
+        }
+
+        if (cancelDeleteBtn) {
+            cancelDeleteBtn.addEventListener('click', closeModal);
+        }
+
+        // Close when clicking outside
+        deleteAccountModal?.addEventListener('click', function(e) {
+            if (e.target === deleteAccountModal) {
+                closeModal();
+            }
+        });
+
+        // Handle form submission
+        if (deleteAccountForm) {
+            deleteAccountForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const password = passwordInput.value;
+                
+                if (!password) {
+                    passwordError.textContent = 'Password is required';
+                    passwordError.style.display = 'block';
+                    return;
+                }
+
+                // Disable button during request
+                confirmDeleteBtn.disabled = true;
+                confirmDeleteBtn.textContent = 'Deleting...';
+
+                try {
+                    const response = await fetch('/auth/delete-account', {
+                        method: 'DELETE',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ password })
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        window.location.href = '/';
+                    } else {
+                        if (response.status === 401) {
+                            passwordError.textContent = 'Incorrect password';
+                            passwordError.style.display = 'block';
+                        } else {
+                            alert(data.message || 'Failed to delete account. Please try again.');
+                        }
+                        confirmDeleteBtn.disabled = false;
+                        confirmDeleteBtn.textContent = 'Delete My Account';
+                    }
+                } catch (error) {
+                    console.error('Error deleting account:', error);
+                    alert('An error occurred while deleting your account. Please try again.');
+                    confirmDeleteBtn.disabled = false;
+                    confirmDeleteBtn.textContent = 'Delete My Account';
+                }
+            });
+        }
+
+        // Clear error when typing
+        if (passwordInput) {
+            passwordInput.addEventListener('input', function() {
+                passwordError.style.display = 'none';
+            });
+        }
+    });
+</script>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jet2Holidays Bookstore</title>
+
+  <!-- Static files (public folder) -->
+  <link rel="icon" type="image/png" href="/assets/logo.png">
+  <link rel="stylesheet" href="/css/forum.css">
+  <link rel="stylesheet" href="/css/navbar.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  
+  <%- include('../components/user-injection.ejs') %>
+</head>
+
+<body>
+  <%- include('../components/navbar.ejs') %>
+
+  <main id="forum">
+    <div class="forum-header">
+        <h1>Jet2Holidays Community</h1>
+        <p>
+            Join the Jet2Holidays Community - where readers, students, and <br>
+            teachers share ideas, recommend books, and grow together!
+        </p>
+    </div>
+
+    <form action="/forum/search" method="GET" class="search-forum">
+        <input type="search" name="q" placeholder="Search threads, posts, or authors..." required>
+        <button type="submit" style="background: none; border: none; cursor: pointer;">
+            <img src="/assets/search-icon.png">
+        </button>
+    </form>
+
+    <div class="forum-content">
+        <div class="breadcrumb">
+          <ul>
+            <li>
+              <a href="/">
+                <img src="/assets/home.png">
+                <strong>Home</strong>
+              </a>
+            </li>
+            <li>Discussion</li>
+          </ul>
+        </div>
+
+        <h2 class="featured-title">Featured Communities</h2>
+
+        <div class="communities-grid">
+          <% if (communities && communities.length > 0) { %>
+            <% communities.forEach(community => { %>
+              <a href="/forum/discussion/<%= community.id %>" class="community-link">
+                <div class="community-card">
+                  <div class="community-icon"><img src="<%= community.icon %>" alt="<%= community.name %>"></div>
+                  <h3><%= community.name %></h3>
+                  <p><%= community.description %></p>
+                  <div class="community-stats">
+                    <span class="stat-item posts-count"><%= community.postsCount %></span>
+                    <span class="stat-item time-info"><%= community.lastActivity %></span>
+                  </div>
+                </div>
+              </a>
+            <% }) %>
+          <% } else { %>
+            <p class="no-communities">No communities found.</p>
+          <% } %>
+        </div>
+    </div>
+  </main>
+
+  <%- include('../components/footer.ejs') %>
+
+  <script src="/js/toggleNavbar.js"></script>
+  <script src="/js/currentUser.js"></script>
+</body>
+</html>

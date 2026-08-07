@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jet2Holidays Bookstore - Checkout</title>
+
+  <link rel="icon" type="image/png" href="/assets/logo.png">
+  <link rel="stylesheet" href="/css/checkout.css">
+  <link rel="stylesheet" href="/css/navbar.css">
+  <link rel="stylesheet" href="/css/footer.css">
+</head>
+
+<body>
+
+<%- include('../components/navbar.ejs') %>
+
+<main>
+  <h2>Checkout</h2>
+  <!-- FORM BẮT ĐẦU -->
+  <form action="/orders" method="post" onsubmit="attachCartData(event)">
+    <!-- CHECKOUT INFO -->
+    <div class="checkout">
+      <div class="delivery-info">
+        <p>Shipping Information</p>
+
+        <section>
+          <label for="fullname">Full Name:</label>
+          <input type="text" name="fullname" id="fullname" required placeholder="Full name...">
+        </section>
+
+        <section>
+          <label for="email">Email:</label>
+          <input type="email" name="email" id="email" required placeholder="Email...">
+          <small class="error-text" id="emailError"></small>
+        </section>
+
+        <section>
+          <label for="phone">Phone:</label>
+          <input type="tel" name="phone" id="phone" required placeholder="Phone...">
+          <small class="error-text" id="phoneError"></small>
+        </section>
+
+        <section>
+          <label for="address">Address:</label>
+          <textarea name="address" id="address" required placeholder="Address..."></textarea>
+        </section>
+      </div>
+
+      <div class="payment">
+        <p>Payment Method</p>
+
+        <label>
+          <input type="radio" name="payment" value="VNPAY QR Code" required>
+          Via VNPAY QR Code
+        </label>
+
+        <label>
+          <input type="radio" name="payment" value="Cash On Delivery">
+          Cash On Delivery
+        </label>
+      </div>
+    </div>
+
+    <!-- ERROR MESSAGE -->
+      <% if (error) { %>
+        <div class="error-message" id="errorMessage">
+          <p><%= error %></p>
+        </div>
+      <% } %>
+
+    <!-- CONFIRM CART -->
+    <div class="confirm">
+      <div class="confirm-title">
+        <p>Confirm your cart</p>
+      </div>
+
+      <div id="cart-items"></div>
+
+      <div class="confirm-btn">
+        <a href="/cart" id="backtocart">Back To Cart</a>
+
+        <div class="total">
+          <p>
+            <strong>Cart total:</strong>
+            <span id="cart-total">0 VND</span>
+          </p>
+          <br>
+          <button type="submit" class="btn">Complete Order</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HIDDEN CART DATA -->
+    <input type="hidden" name="cartData" id="cartData">
+
+  </form>
+  <!-- FORM KẾT THÚC -->
+
+</main>
+
+<%- include('../components/footer.ejs') %>
+
+<script src="/js/checkout.js"></script>
+<script src="/js/toggleNavbar.js"></script>
+
+<script>
+  function attachCartData(e) {
+    const items = JSON.parse(localStorage.getItem("cartItems")) || [];
+
+    if (items.length === 0) {
+      e.preventDefault();
+      alert("Your cart is empty");
+      return false;
+    }
+
+    document.getElementById("cartData").value = JSON.stringify(items);
+  }
+
+  const params = new URLSearchParams(window.location.search);
+    if (params.get('success') === 'true') {
+      localStorage.removeItem('cartItems');
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --bg-color: #F0F0F0;
+  --header-color: #263650;
+  --title-color: #f5f3c1;
+  --white-text: #CFD8EC;
+}
+
+body {
+  background-color: var(--bg-color);
+  font-family: 'Poppins', sans-serif;
+}
+
+footer {
+  background-color: var(--header-color);
+  color: var(--title-color);
+  margin-top: 80px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 0 auto;
+  padding: 45px 90px;
+}
+
+.logo-title a {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-decoration: none;
+}
+
+#title-name {
+  color: var(--title-color);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.contact, .menu {
+  color: var(--title-color);
+  min-width: 220px;
+}
+
+.contact-title, .menu-title {
+  margin-bottom: 10px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.contact p, .menu p {
+  margin: 6px 0;
+  font-size: 16px;
+  color: #f1f1f1;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+
+footer img {
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 5px;
+}
+
+.follow p {
+  text-align: center;
+  font-size: 25px;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.follow-list {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 5px;
+}
+
+.follow-list img {
+  width: 55px;
+  height: 55px;
+  background: transparent;
+  transition: .2s ease;
+}
+
+.follow-list img:hover {
+  transform: scale(1.12);
+}
+
+hr {
+  color: var(--white-text);
+}
+
+.copyright {
+  text-align: center;
+  padding: 15px;
+}
+
+.copyright p {
+  color: var(--white-text);
+}
+
+/* For tablets (2-column grid) */
+@media (max-width: 992px) {
+  .footer-content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    padding: 40px 30px;
+    text-align: center;
+  }
+
+  .logo-title a {
+    justify-content: center;
+  }
+
+  .contact, .menu {
+    align-items: center;
+  }
+}
+
+/* For mobile (fully stacked) */
+@media (max-width: 600px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 35px 20px;
+  }
+
+  #title-name {
+    font-size: 18px;
+  }
+
+  .contact-title, .menu-title {
+    font-size: 20px;
+  }
+
+  .follow p {
+    font-size: 22px;
+  }
+
+  .follow-list img {
+    width: 48px;
+    height: 48px;
+  }
+}

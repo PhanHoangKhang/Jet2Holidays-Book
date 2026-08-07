@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jet2Holidays Bookstore</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/thread-detail.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/logoutmodal.css">
+    
+    <%- include('../components/user-injection.ejs') %>
+</head>
+<body>
+
+ <%- include('../components/navbar.ejs') %>
+
+  <main>
+    <div class="container">
+        <section class="breadcrumb">
+            <ul>
+                <li>
+                    <a href="/">
+                        <img src="/assets/home.png">
+                        <strong>Home</strong>
+                    </a>
+                </li>
+                <li>
+                    <a href="/forum">
+                        <strong>Discussion</strong>
+                    </a>
+                </li>
+                <li>
+                    <a href="/forum/discussion/<%= community.id %>">
+                        <strong><%= community.name %></strong>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <section class="thread-section">
+            <div class="thread-header" data-author-id="<%= thread.authorId %>">
+                <div class="post-author">
+                    <img src="<%= thread.authorAvatar %>" alt="User Avatar" class="post-avatar">
+                    <div class="post-author-info">
+                        <h2 class="author-name"><%= thread.author %></h2>
+                        <p class="post-date">Created <%= thread.createdAt %></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="thread-content">
+                <h1 class="post-title"><%= thread.title %></h1>
+                <p class="post-topic">Posted in Topic: <%= community.name %></p>
+                
+                <div class="content">
+                    <p><%= thread.content %></p>
+                    <% if (thread.image) { %>
+                        <img src="<%= thread.image %>" alt="Thread image" class="thread-image" style="max-width: 100%; max-height: 400px; margin-top: 15px; border-radius: 8px;">
+                    <% } %>
+                </div>
+
+                <div class="post-actions">
+                    <div class="post-stats">
+                        <span><%= thread.likes %> Likes</span>
+                        <span>Last modified: <%= thread.modifiedAt %></span>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="like-btn <%= locals.user && thread.likedBy && thread.likedBy.includes(String(locals.user._id || locals.user.id)) ? 'liked' : '' %>">
+                            <img src="/assets/like.png" alt="Like">
+                            <span class="like-text"><%= locals.user && thread.likedBy && thread.likedBy.includes(String(locals.user._id || locals.user.id)) ? 'Liked' : 'Like' %></span>
+                        </button>
+                        <button class="reply-btn thread-reply-btn">
+                            <img src="/assets/reply-message.png" alt="Reply">
+                            Reply
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="replies-section">
+                <h3><%= thread.replies.filter(r => !r.isDeleted).length %> Replies</h3>
+
+                <% thread.replies.filter(r => !r.isDeleted).forEach(reply => { %>
+                <div class="reply comment" data-reply-id="<%= reply._id %>" data-author-id="<%= reply.authorId %>">
+                    <div class="reply-header">
+                        <img src="<%= reply.authorAvatar %>" alt="User Avatar" class="reply-avatar">
+                        <h4 class="author-name"><%= reply.author %></h4>
+                    </div>
+                    <div class="reply-content">
+                        <p><%= reply.content %></p>
+                        <% if (reply.image) { %>
+                            <img src="<%= reply.image %>" alt="Reply image" class="reply-image" style="max-width: 100%; max-height: 300px; margin-top: 10px; border-radius: 8px;">
+                        <% } %>
+                        <div class="reply-actions">
+                            <div class="reply-stats">
+                                <span><%= reply.likes %> Likes</span>
+                                <span>Last modified: <%= reply.modifiedAt %></span>
+                            </div>
+                            <div class="action-buttons">
+                                <button class="like-btn <%= locals.user && reply.likedBy && reply.likedBy.includes(String(locals.user._id || locals.user.id)) ? 'liked' : '' %>">
+                                    <img src="/assets/like.png" alt="Like">
+                                    <span class="like-text"><%= locals.user && reply.likedBy && reply.likedBy.includes(String(locals.user._id || locals.user.id)) ? 'Liked' : 'Like' %></span>
+                                </button>
+                                <button class="reply-btn nested-reply-btn">
+                                    <img src="/assets/speech-bubble.png" alt="Reply">
+                                    Reply
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Nested Comments -->
+                        <% if (reply.nestedReplies && reply.nestedReplies.filter(n => !n.isDeleted).length > 0) { %>
+                            <% reply.nestedReplies.filter(n => !n.isDeleted).forEach(nested => { %>
+                            <div class="nested-reply" data-nested-id="<%= nested._id %>" data-author-id="<%= nested.authorId %>">
+                                <div class="nested-reply-header">
+                                    <img src="<%= nested.authorAvatar %>" alt="User Avatar" class="nested-avatar">
+                                    <h5 class="author-name"><%= nested.author %></h5>
+                                </div>
+                                <div class="nested-reply-content">
+                                    <p><%= nested.content %></p>
+                                    <% if (nested.image) { %>
+                                        <img src="<%= nested.image %>" alt="Nested reply image" class="nested-reply-image" style="max-width: 100%; max-height: 200px; margin-top: 8px; border-radius: 8px;">
+                                    <% } %>
+                                    <div class="nested-actions">
+                                        <span class="nested-date"><%= nested.createdAt %></span>
+                                        <div class="nested-buttons">
+                                            <button class="like-btn-small <%= locals.user && nested.likedBy && nested.likedBy.includes(String(locals.user._id || locals.user.id)) ? 'liked' : '' %>">
+                                                <img src="/assets/like.png" alt="Like">
+                                                <span class="like-count"><%= nested.likes %></span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <% }) %>
+                        <% } %>
+                    </div>
+                </div>
+                <% }) %>
+            </div>
+        </section>
+    </div>
+  </main>
+
+  <!-- Reply Modal -->
+  <div id="replyModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Post a Reply</h2>
+        <span class="close-modal">&times;</span>
+      </div>
+      <form id="replyForm" class="reply-form">
+        <div class="form-group">
+          <label for="replyContent">Your Reply *</label>
+          <textarea id="replyContent" name="content" rows="6" placeholder="Write your reply..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="replyImage">Image (Optional)</label>
+          <input type="file" id="replyImage" name="image" accept="image/*">
+          <small>Upload an image to include in your reply</small>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="cancel-btn">Cancel</button>
+          <button type="submit" class="submit-btn">Post Reply</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRM MODAL -->
+  <div id="deleteConfirmModal" class="modal">
+    <div class="modal-content">
+      <h3>Confirm Deletion</h3>
+      <p id="deleteMessage"></p>
+
+      <div class="modal-buttons">
+        <button id="cancelDelete" class="cancel-delete-btn">Cancel</button>
+        <button id="confirmDelete" class="confirm-delete-btn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+<%- include('../components/footer.ejs') %>
+
+  <script src="/js/user-data.js"></script>
+  <script src="/js/toggleNavbar.js"></script>
+  <script src="/js/currentUser.js"></script>
+  <script src="/js/replyForm.js"></script>
+  <script src="/js/nestedReplyForm.js"></script>
+  <script src="/js/editThreadModal.js"></script>
+  <script src="/js/editReplyModal.js"></script>
+  <script src="/js/editDeleteButtons.js"></script>
+  <script src="/js/likeHandler.js"></script>
+  <script src="/js/preventCache.js"></script>
+</body>
+</html>

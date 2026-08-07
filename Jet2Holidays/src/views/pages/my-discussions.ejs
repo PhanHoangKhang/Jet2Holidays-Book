@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Discussions - Jet2Holidays Bookstore</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/my-discussions.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    
+    <%- include('../components/user-injection.ejs') %>
+</head>
+<body>
+
+<%- include('../components/navbar.ejs') %>
+
+  <main>
+    <div class="forum-header">
+      <h1>My Discussions</h1>
+      <p>
+          All discussions you've created across different communities
+      </p>
+    </div>
+    <div class="container">
+      <section class="breadcrumb">
+        <ul>
+          <li>
+            <a href="/">
+              <img src="/assets/home.png">
+              <strong>Home</strong>
+            </a>
+          </li>
+          <li>
+            <a href="/forum">
+              <strong>Discussion</strong>
+            </a>
+          </li>
+          <li>My Discussions</li>
+        </ul>
+      </section>
+
+      <div class="content-wrapper">
+        <div class="main-content">
+          <div class="stats-bar">
+            <h2>Your Discussions (<%= threads.length %>)</h2>
+          </div>
+
+          <article class="threads">
+            <% if (threads && threads.length > 0) { %>
+              <% threads.forEach(thread => { %>
+                <a href="/forum/discussion/<%= thread.communityId %>/thread/<%= thread._id %>" class="thread-link">
+                  <div class="thread-item">
+                    <img src="<%= thread.author?.avatar || '/assets/user.png' %>" alt="User Avatar" class="thread-avatar">
+                    <div class="thread-content">
+                      <h3 class="thread-title"><%= thread.title %></h3>
+                      <div class="thread-meta">
+                        <span><strong>Community:</strong> <span class="community-name"><%= thread.communityName %></span></span>
+                      </div>
+                      <p class="thread-date">Created: <%= thread.createdAt %></p>
+                    </div>
+                    <div class="thread-stats">
+                      <div class="stat-item">
+                        <img src="/assets/eye.png" alt="Views">
+                        <span><%= thread.views %></span>
+                      </div>
+                      <div class="stat-item">
+                        <img src="/assets/like.png" alt="Likes">
+                        <span><%= thread.likes %></span>
+                      </div>
+                      <div class="stat-item">
+                        <img src="/assets/chat.png" alt="Comments">
+                        <span><%= thread.comments %></span>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              <% }) %>
+            <% } else { %>
+              <div class="no-threads">
+                <img src="/assets/speech-bubble.png" alt="No discussions" class="empty-icon">
+                <h3>No discussions yet</h3>
+                <p>You haven't created any discussions yet. Start your first discussion to share your thoughts with the community!</p>
+                <a href="/forum" class="start-btn">Browse Communities</a>
+              </div>
+            <% } %>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+
+<%- include('../components/footer.ejs') %>
+
+  <script src="/js/toggleNavbar.js"></script>
+</body>
+</html>

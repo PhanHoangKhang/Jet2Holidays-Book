@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jet2Holidays Bookstore - Login</title>
+
+  <link rel="icon" type="image/png" href="/assets/logo.png">
+  <link rel="stylesheet" href="/css/navbar.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/login.css">
+</head>
+
+<body>
+
+  <!-- Navbar Component -->
+  <%- include('../../components/navbar.ejs') %>
+
+  <main>
+    <div class="image-title">
+        <img src="/assets/logo.png" alt="Jet2Holidays Logo">
+
+        <div class="login-title">
+            <p id="sub-title">Jet2Holidays <br> Book store</p>
+        </div>
+    </div>
+
+    <div class="login-form">
+        <p class="title-login">Sign In</p>
+
+        <form action="/auth/login" method="post">
+            <section>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="Email..." required>
+            </section>
+
+            <section>
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" placeholder="Password..." required>
+            </section>
+
+            <section id="forgotten">
+                <a href="/auth/reset-password">Forgotten Password?</a>
+            </section>
+
+            <% if (error) { %>
+                <div class="error-message" id="errorMessage">
+                    <p><%= error %></p>
+                </div>
+            <% } %>
+            <a href="/auth/google" class="google-btn">
+                <img src="/assets/google.png" />
+                Sign in with Google
+            </a>
+            <button type="submit">Sign In</button>
+        </form>
+
+        <hr>
+
+        <div class="create-account">
+            <a href="/auth/signup" class="btn">Create a new account</a>
+        </div>
+    </div>
+  </main>
+
+  <!-- Footer Component -->
+  <%- include('../../components/footer.ejs') %>
+
+  <script src="/js/toggleNavbar.js"></script>
+</body>
+</html>

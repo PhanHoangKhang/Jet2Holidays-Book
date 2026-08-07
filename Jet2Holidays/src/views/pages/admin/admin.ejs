@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jet2Holidays Bookstore</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/css/admin/admin.css">
+    <link rel="stylesheet" href="/css/admin/adminHeader.css">
+    <link rel="stylesheet" href="/css/admin/addBookModal.css">
+</head>
+
+<body>
+    <%- include('../../components/adminHeader.ejs') %>
+
+    <main>
+        <div class="admin-menu">
+            <div class="item-menu">
+                <a href="/admin">Book Management</a>
+                <a href="/admin/account-manage">Account Management</a>
+                <a href="/admin/orders">Order Management</a>
+                <a href="/admin/forum-manage">Forum Management</a>
+            </div>
+            <div class="account-and-logout">
+                <a href="/admin/account">Admin account</a>
+                <button id="add-modal-btn">Log Out</button>
+            </div> 
+        </div>
+
+        <%- include('../../components/logOutModal.ejs') %>
+
+        <div class="menu-content">
+            <div class="addBtn">
+                <div class="admin-search-book">
+                    <p>Your Book</p>
+                    <div class="search-field">
+                        <form class="search-point" action="/admin" method="GET">
+                            <input type="search" placeholder="Search for books" name="search">
+                            <button type="submit"><img src="/assets/search-icon.png"></button>
+                        </form>
+                    </div>
+                </div>
+                
+
+                <div class="sort-add">
+
+                    <!-- SORT -->
+                    <div class="sort-bar">
+                        <label for="sort">Sort by:</label>
+                        <select id="sort">
+                            <option value="az">A → Z</option>
+                            <option value="za">Z → A</option>
+                            <option value="priceAsc">Price ↑</option>
+                            <option value="priceDesc">Price ↓</option>
+                        </select>
+                    </div>
+
+                    <!-- ADD BUTTON -->
+                    <button id="add-book-btn" class="add-btn-book">ADD BOOK</button>
+                </div>
+            </div>
+
+            <div id="item-container">
+                <% if (products && products.length > 0) { %>
+                    <% products.forEach(product => { %>
+                        <div class="cart-item" data-price="<%= product.price %>" data-id="<%= product.id %>">
+                            <a href="/shopping/item/<%= product._id %>"><img src="<%= product.image %>" alt="<%= product.title %>"></a>
+                            <p class="card-title"><%= product.title %></p>
+                            <p class="card-price"><%= product.price.toLocaleString() %> VND</p>
+                            <img src="../../assets/delete.png" class="delete" alt="delete">
+                        </div>
+                    <% }) %>
+                <% } %>
+            </div>
+        </div>
+
+    <%- include('../../components/addBookModal.ejs') %>
+        <!-- DELETE CONFIRM MODAL -->
+    <div id="deleteConfirmModal" class="modal">
+        <div class="modal-content">
+            <h3>Confirm Deletion</h3>
+            <p id="deleteMessage"></p>
+
+            <div class="modal-buttons">
+            <button id="cancelDelete" class="cancel-btn">Cancel</button>
+            <button id="confirmDelete" class="delete-btn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    </main>
+
+    <!-- JS -->
+    <script src="/js/admin/addBookModal.js"></script>
+    <script src="/js/admin/addNewBook.js"></script>
+    <script>
+        const container = document.getElementById("item-container");
+
+        const deleteModal = document.getElementById("deleteConfirmModal");
+        const deleteMessage = document.getElementById("deleteMessage");
+        const cancelDeleteBtn = document.getElementById("cancelDelete");
+        const confirmDeleteBtn = document.getElementById("confirmDelete");
+
+        let selectedCartItem = null;
+        let selectedProductId = null;
+
+        container.addEventListener("click", (e) => {
+            if (!e.target.classList.contains("delete")) return;
+
+            selectedCartItem = e.target.closest(".cart-item");
+            selectedProductId = selectedCartItem.dataset.id;
+
+            const bookTitle = selectedCartItem.querySelector(".card-title").textContent;
+
+            deleteMessage.textContent = `Are you sure you want to delete "${bookTitle}"?`;
+
+            deleteModal.style.display = "flex";
+        });
+
+        // Cancel delete
+        cancelDeleteBtn.addEventListener("click", () => {
+            deleteModal.style.display = "none";
+            selectedCartItem = null;
+            selectedProductId = null;
+        });
+
+        // Confirm delete
+        confirmDeleteBtn.addEventListener("click", async () => {
+        if (!selectedProductId) return;
+
+        try {
+            const response = await fetch(
+            `/admin/delete-book/${selectedProductId}`,
+            {
+                method: "DELETE",
+                headers: {
+                "Content-Type": "application/json",
+                },
+            }
+            );
+
+            const result = await response.json();
+
+            if (result.success) {
+                selectedCartItem.style.transition = "opacity 0.3s ease-out";
+                selectedCartItem.style.opacity = "0";
+
+                setTimeout(() => {
+                    selectedCartItem.remove();
+                }, 300);
+
+            } else {
+                alert("Error: " + result.message);
+            }
+        } catch (err) {
+            console.error("Delete error:", err);
+            alert("Failed to delete book");
+        } finally {
+            deleteModal.style.display = "none";
+            selectedCartItem = null;
+            selectedProductId = null;
+        }
+        });
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const sortSelect = document.getElementById("sort");
+            const productNodes = Array.from(document.querySelectorAll(".cart-item")); 
+
+            let cards = productNodes.slice();
+
+            function sortCards() {
+                const type = sortSelect.value;
+
+                cards.sort((a, b) => {
+                    if (type === "az") {
+                        const tA = a.querySelector(".card-title").innerText.trim().toLowerCase();
+                        const tB = b.querySelector(".card-title").innerText.trim().toLowerCase();
+                        return tA.localeCompare(tB);
+                    } else if (type === "za") {
+                        const tA = a.querySelector(".card-title").innerText.trim().toLowerCase();
+                        const tB = b.querySelector(".card-title").innerText.trim().toLowerCase();
+                        return tB.localeCompare(tA);
+                    } else if (type === "priceAsc") {
+                        const pA = parseInt(a.dataset.price || a.getAttribute('data-price') || 0, 10);
+                        const pB = parseInt(b.dataset.price || b.getAttribute('data-price') || 0, 10);
+                        return pA - pB;
+                    } else if (type === "priceDesc") {
+                        const pA = parseInt(a.dataset.price || a.getAttribute('data-price') || 0, 10);
+                        const pB = parseInt(b.dataset.price || b.getAttribute('data-price') || 0, 10);
+                        return pB - pA;
+                    } 
+
+                    return 0;
+                });
+
+                cards.forEach(card => container.appendChild(card));
+
+            }
+
+            sortSelect.addEventListener('change', sortCards);
+        })
+
+    </script>
+
+</body>
+</html>

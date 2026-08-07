@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --bg-color: #F0F0F0;
+  --header-color: #263650;
+  --title-color: #f5f3c1;
+}
+
+main {
+    margin-top: 150px;
+}
+
+body {
+  background-color: var(--bg-color);
+  font-family: 'Poppins', sans-serif;
+}
+
+.image-title img {
+    width: 350px;
+    height: 350px;
+}
+.login-title {
+    width: 350px;
+    background-color: var(--header-color);
+    padding: 15px 30px;
+}
+#sub-title {
+    color: var(--title-color);
+    font-weight: bold;
+    line-height: 1.2;
+    font-size: 25px;
+}
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 100px;
+    padding: 20px 30px;
+}
+.login-form {
+    background-color: #fff;
+    width: 600px;
+    padding: 30px 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.login-form .title-login {
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.login-form input {
+    width: 100%;
+    padding: 13px 20px;
+    border-radius: 5px;
+    margin: 10px 0px;
+    font-size: 16px;
+}
+.login-form label {
+    font-size: 18px;
+    font-weight: 600;
+}
+.login-form button {
+    width: 100%;
+    padding: 13px 15px;
+    margin-top: 15px;
+    border: none;
+    background-color: var(--header-color);
+    color: var(--title-color);
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+hr {
+    border: none;          
+    height: 1px;           
+    background-color: black; /* Color of the line */
+    margin-top: 30px;  
+    margin-bottom: 10px;      
+}
+
+#signup-btn {
+    margin-top: 25px;
+}
+
+.haveaccount {
+    text-align: center;
+}
+
+.haveaccount a {
+    text-decoration: none;
+    color: #0866FF;
+}
+
+.haveaccount a:hover {
+    text-decoration: underline;
+}
+
+.error-message {
+  padding: 10px;
+  color: #a10000;
+  text-align: center;
+  font-size: 17px;
+}
+
+#usernameError, #emailError, #passwordError p {
+    color: #e74c3c;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+#passwordError {
+    display: none;
+}
+
+#usernameError.success, #emailError.success, #passwordError p.success {
+    color: #2a9d8f;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+input.invalid {
+    border: 2px solid #e63946;
+}
+
+input.valid {
+    border: 2px solid #2a9d8f;
+}
+
+@media (max-width: 768px) {
+    main {
+        flex-direction: column-reverse;
+        align-items: center;
+        gap: 30px;
+        margin-top: 120px;
+    }
+
+    .image-title img,
+    .login-title {
+        width: 90%;
+        max-width: 300px;
+        text-align: center;
+    }
+
+    .image-title img {
+        height: 90%;
+    }
+
+    .login-form {
+        width: 90%;
+        padding: 20px;
+    }
+
+    .login-form p {
+        font-size: 24px;
+    }
+
+    .login-form input,
+    .login-form button {
+        font-size: 16px;
+        padding: 12px 15px;
+    }
+
+    #forgotten {
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    hr {
+        margin-top: 20px;
+        margin-bottom: 10px;
+    }
+
+    #createAccount {
+        width: 100%;
+    }
+}

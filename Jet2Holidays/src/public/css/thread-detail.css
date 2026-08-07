@@ -1,0 +1,708 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --bg-color: #F0F0F0;
+  --header-color: #263650;
+  --title-color: #f5f3c1;
+  --white-text: #CFD8EC;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+main {
+    margin-top: 85px;
+}
+
+.forum-header {
+  text-align: center;
+  margin-top: -20px;
+  margin-bottom: 30px;
+}
+
+.container {
+    background-color: #FFFFFF;
+    margin: 40px auto -80px;
+    padding: 30px 80px 90px;
+}
+
+.breadcrumb {
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+.breadcrumb ul {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.breadcrumb li {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    color: #333;
+}
+
+.breadcrumb li:first-child {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+}
+
+.breadcrumb li img {
+    width: 20px;
+    height: 20px;
+    vertical-align: sub;
+    margin-right: 10px;
+}
+
+.breadcrumb li a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 5px;
+}
+
+.breadcrumb li a:hover {
+    color: #007bff;
+}
+
+.breadcrumb li:not(:first-child)::before {
+    content: ">";
+    margin-right: 10px;
+    color: #666;
+}
+
+/* Thread Section */
+.thread-section {
+    margin-top: 60px;
+    margin-bottom: 40px;
+}
+
+/* Post Details */
+.post-details {
+    margin-top: 60px;
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.post-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+}
+
+/* Thread Header */
+.thread-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.post-author {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.post-author-info h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #007bff;
+    margin: 0;
+}
+
+.post-date {
+    font-size: 14px;
+    color: #666;
+    margin: 5px 0 0 0;
+}
+
+.thread-content {
+    margin-bottom: 30px;
+}
+
+.thread-content .content {
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.thread-content .content p {
+    font-size: 15px;
+    color: #333;
+}
+
+.post-content {
+    margin-bottom: 40px;
+}
+
+.post-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #000;
+    margin-bottom: 10px;
+}
+
+.post-topic {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.post-body {
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.post-body p {
+    font-size: 15px;
+    color: #333;
+    margin: 0;
+}
+
+.post-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+}
+
+.post-stats {
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+    color: #666;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.like-btn,
+.reply-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    border: 1px solid #333;
+    background-color: #fff;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.like-btn img,
+.reply-btn img {
+    width: 18px;
+    height: 18px;
+}
+
+.like-btn:hover,
+.reply-btn:hover {
+    background-color: #f5f5f5;
+}
+
+/* Liked state styling - subtle background color */
+.like-btn.liked,
+.like-btn-small.liked {
+    font-weight: 700;
+    background-color: #e3f2fd;
+    border-color: #2196F3;
+    color: #1976d2;
+}
+
+.like-btn.liked:hover,
+.like-btn-small.liked:hover {
+    background-color: #bbdefb;
+    border-color: #1976d2;
+}
+
+.like-btn:disabled,
+.like-btn-small:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Replies Section */
+.replies-section {
+    margin-top: 40px;
+}
+
+.replies-section h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: #000;
+}
+
+.reply {
+    padding: 20px;
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.reply-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.reply-header .author-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #007bff;
+    margin: 0;
+    flex: 1;
+}
+
+.reply-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.reply-content {
+    flex: 1;
+}
+
+.reply-content p {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.6;
+    margin: 0 0 15px 0;
+}
+
+.reply-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.reply-stats {
+    display: flex;
+    gap: 20px;
+    font-size: 13px;
+    color: #666;
+}
+
+/* Nested Replies */
+.nested-reply {
+    margin-top: 15px;
+    margin-left: 30px;
+    padding: 15px;
+    background-color: #fff;
+    border-radius: 6px;
+    border-left: 3px solid #007bff;
+}
+
+.nested-reply-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.nested-reply-header .author-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #007bff;
+    margin: 0;
+    flex: 1;
+}
+
+.nested-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.nested-reply-content {
+    flex: 1;
+}
+
+.nested-reply-content p {
+    font-size: 13px;
+    color: #333;
+    line-height: 1.5;
+    margin: 0 0 10px 0;
+}
+
+.nested-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nested-date {
+    font-size: 12px;
+    color: #666;
+}
+
+.nested-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.like-btn-small {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.like-btn-small img {
+    width: 14px;
+    height: 14px;
+}
+
+.like-btn-small:hover {
+    background-color: #f5f5f5;
+    border-color: #999;
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal.show {
+    display: block;
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 5% auto;
+    padding: 0;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    color: #000;
+}
+
+.close-modal {
+    font-size: 32px;
+    font-weight: 300;
+    color: #666;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-modal:hover {
+    color: #000;
+}
+
+.reply-form {
+    padding: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+}
+
+.form-group input[type="text"],
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.3s;
+}
+
+.form-group input[type="text"]:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--header-color);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-group input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px dashed #ccc;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+}
+
+.form-group small {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    color: #666;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.cancel-btn,
+.submit-btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.cancel-btn {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+.cancel-btn:hover {
+    background-color: #e0e0e0;
+}
+
+.submit-btn {
+    background-color: var(--header-color);
+    color: #fff;
+}
+
+.submit-btn:hover {
+    background-color: #1a2840;
+}
+
+/* Edit and Delete Buttons */
+.thread-header .post-actions,
+.reply-header .post-actions,
+.nested-reply-header .post-actions {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.edit-btn, .delete-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.edit-btn {
+    background-color: #007bff;
+    color: white;
+}
+
+.edit-btn:hover {
+    background-color: #0056b3;
+}
+
+.delete-btn {
+    background-color: #dc3545;
+    color: white;
+}
+
+.delete-btn:hover {
+    background-color: #c82333;
+}
+
+.edit-btn-small, .delete-btn-small {
+    padding: 5px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.edit-btn-small {
+    background-color: #007bff;
+    color: white;
+}
+
+.edit-btn-small:hover {
+    background-color: #0056b3;
+}
+
+.delete-btn-small {
+    background-color: #dc3545;
+    color: white;
+}
+
+.delete-btn-small:hover {
+    background-color: #c82333;
+}
+
+/* Modal Styling */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 5% auto;
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 600px;
+    position: relative;
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+    color: var(--header-color);
+}
+
+.modal .close {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #999;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.modal .close:hover {
+    color: #333;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+    
+    .post-actions,
+    .reply-actions {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .action-buttons {
+        width: 100%;
+    }
+    
+    .like-btn,
+    .reply-btn {
+        flex: 1;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 10% auto;
+        padding: 20px;
+    }
+}
+
+/* Delete Modal Custom Buttons */
+#deleteConfirmModal .modal-content {
+    width: 420px !important;
+    max-width: 90%;
+}
+
+.cancel-delete-btn {
+    background: #2ecc71;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.cancel-delete-btn:hover {
+    background: #27ae60;
+}
+
+.confirm-delete-btn {
+    background: #c0392b;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.confirm-delete-btn:hover {
+    background: #e74c3c;
+}

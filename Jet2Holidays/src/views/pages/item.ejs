@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jet2Holidays Bookstore</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/item.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/footer.css">
+</head>
+<body>
+
+<%- include('../components/navbar.ejs') %>
+
+<main>
+    <div>
+        <!-- LEFT Menu -->
+        <div class="menu-book">
+            <div class="menu-book-title">
+                <p>Menu</p>
+            </div>
+            <div class="menu-categories">
+                <a href="/shopping?feature=best-seller">Best seller</a>
+                <a href="/shopping?feature=new-in">New In</a>
+                <a href="/shopping?feature=all-books">All books</a>
+            </div>
+        </div>
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <ul>
+                <li>
+                    <a href="/">
+                        <img src="/assets/home.png">
+                        <strong>Home</strong>
+                    </a>
+                </li>
+                <li>
+                    <a href="/shopping">
+                        <strong>Shopping</strong>
+                    </a>
+                </li>
+                <li>
+                    <a href="/shopping/item/<%= item._id %>">
+                        <%= item.title %> - <%= item.author %>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- ITEM SECTION -->
+        <div class="item">
+            <div class="item-info">
+
+                <div class="item-info-img">
+                    <img src="<%= item.image %>" alt="<%= item.title %>">
+                </div>
+
+                <div class="item-info-text">
+                    <p id="title"><%= item.title %> - <%= item.author %></p>
+                    <br>
+                    <p>Author: <%= item.author %> || Status: <span class="available-text">Available</span></p>
+                    <br>
+                        <% 
+                            const review = reviews.filter(r => r.bookTitle === item.title);
+                            let totalRating = 0;
+
+                            review.forEach(r => {
+                                totalRating += Math.floor(r.rating);
+                            });
+
+                            const avg = review.length > 0 ? (totalRating / review.length).toFixed(1) : "0.0";
+                        %>
+
+                    <p id="rate"><%= avg %> / 5.0   <span class="stars">★</span></p>
+                    <br>
+                    <p id="price"><%= item.price.toLocaleString() %> VND</p>
+                    <br>
+
+                    <!-- Quantity -->
+                    <div id="quantity">
+                        <p>Quantity:</p>
+                        <div class="quantity-btn">
+                            <button id="minus-btn">-</button>
+                            <span id="quantity-value">1</span>
+                            <button id="plus-btn">+</button>
+                        </div>
+                    </div>
+
+                    <form action="/cart" class="addToCart-btn">
+                        <input type="hidden" name="itemId" value="<%= item.id %>">
+                        <input type="hidden" name="title" value="<%= item.title %>">
+                        <input type="hidden" name="price" value="<%= item.price %>">
+                        <input type="hidden" name="image" value="<%= item.image %>">
+                        <button type="submit" id="add-to-cart-btn">ADD TO CART</button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Description -->
+        <div class="item-description">
+            <p class="description-title">Description:</p>
+            <br>
+            <p class="description-content">
+                Atomic Habits: An Easy & Proven Way To Build Good Habits & Break Bad Ones
+                THE PHENOMENAL INTERNATIONAL BESTSELLER - 1 MILLION COPIES SOLD
+                Transform your life with tiny changes in behaviour, starting now.
+                People think that when you want to change your life, you need to think big. 
+                But world-renowned habits expert James Clear has discovered another way. 
+                He knows that real change comes from the compound effect of hundreds of small decisions: 
+                doing two push-ups a day, waking up five minutes early, 
+                or holding a single short phone call.
+                He calls them atomic habits.
+                In this ground-breaking book, 
+                Clears reveals exactly how these minuscule changes can grow into such life-altering outcomes. 
+                He uncovers a handful of simple life hacks (the forgotten art of Habit Stacking, 
+                the unexpected power of the Two Minute Rule, 
+                or the trick to entering the Goldilocks Zone), 
+                and delves into cutting-edge psychology and neuroscience to explain why they matter. 
+                Along the way, he tells inspiring stories of Olympic gold medalists, leading CEOs, 
+                and distinguished scientists who have used the science of tiny habits to stay productive, motivated, and happy.
+                These small changes will have a revolutionary effect on your career, your relationships, and your life.
+            </p>
+        </div>
+
+        <!-- Review Title -->
+        <div>
+            <p id="review-title">Review & Rating</p>
+        </div>
+
+        <!-- Review + Comments -->
+        <div class="review-container">
+
+            <!-- LEFT: Review Summary -->
+            <section class="review-summary">
+                <h2>Review</h2>
+
+                <div class="summary-box">
+                    <div class="average-rating">
+                        <p class="avg-number"><%= avg %>/5 <span class="stars">★</span></p>
+                        <p class="total-reviewers"><%= review.length %> reviewers</p>
+                    </div>
+
+                    <%
+                        const totalReviews = review.length;
+
+                        const ratingCount = {
+                            1: 0,
+                            2: 0,
+                            3: 0,
+                            4: 0,
+                            5: 0
+                        };
+
+                        review.forEach(r => {
+                            const rating = Math.floor(r.rating);
+                            if (ratingCount[rating] !== undefined) {
+                                ratingCount[rating]++;
+                            }
+                        });
+
+                        function percent(star) {
+                            if (totalReviews === 0) return 0;
+                            return Math.round((ratingCount[star] / totalReviews) * 100);
+                        }
+                    %>
+
+
+                    <div class="rating-bars">
+                        <% [5,4,3,2,1].forEach(star => { %>
+                            <div class="bar">
+                                <span>
+                                    <%= star %> <span class="stars-bar">★</span>
+                                </span>
+
+                                <div class="track">
+                                    <div class="fill" data-width="<%= percent(star) %>">
+                                    </div>
+                                </div>
+
+                                <span><%= percent(star) %>%</span>
+                            </div>
+                        <% }) %>
+                    </div>
+
+                    <!-- Rating Button -->
+                    <div class="ratingBtn">
+                        <a href="/rating/item/<%= item._id %>?mode=rate">Rate Your Experiences</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT: Comments -->
+            <section class="comments">
+                <% const comment = reviews.filter(r => r.bookTitle === item.title); %>
+
+                <h2>Comment (<%= comment.length %> comments)</h2>
+                <% if (comment && comment.length > 0) { %>
+                    <% comment.slice(0, 3).forEach(review =>  { %>
+                        <div class="comment-card">
+                            <div class="comment-header">
+                                <% if (review.avatar && (review.avatar !== null && review.avatar !== '')) { %>
+                                        <img src="<%= review.avatar%>" alt="User Avatar" class="avatar">
+                                    <% } else { %>
+                                        <img src="/assets/user.png" alt="User Avatar" class="avatar">
+                                <% } %>
+                                <p class="username"><%= review.username %></p>
+                                <p class="days"><%= review.daysAgo %> days ago</p>
+                            </div>
+                            <div class="comment-rating"><%= Math.floor(review.rating) %>/5 
+                                <span class="stars-bar">
+                                    <% 
+                                        const fullStars = Math.floor(review.rating);
+                                    %>
+                                    <% for (let i = 1; i <= fullStars; i++) { %>
+                                        ★
+                                    <% } %>
+                                    
+                                    <%
+                                        const defaultStars = 5 - fullStars;
+                                    %>
+
+                                    <% for (let j = 1; j <= defaultStars; j++) { %>
+                                        ☆
+                                    <% } %>
+
+                                </span>
+                            </div>
+                            <p class="title-comment"><%= review.title %></p>
+                            <p class="comment-text">
+                                <%= review.text %>
+                            </p>
+                        </div>
+                    <% }) %>
+                    <a href="/rating/item/<%= item._id %>?mode=view" class="view-more">View More</a>
+                <% } else { %>
+                    <p id="no-comments">There is no comment yet</p>
+                <% } %>
+            </section>
+        </div>
+    </div>
+
+    <div class="suggestion-books">
+      <p class="title">Suggestion For You</p>
+      <div class="all-list">
+          <% if (products && products.length > 0) { %>
+            <% products.filter(p => p._id !== item._id).slice(0, 4).forEach(product => { %>
+                <a href="/shopping/item/<%= product._id %>" >
+                  <img src="<%= product.image %>" alt="<%= product.title %>">
+                  <p><%= product.title %></p>
+                  <p><%= ratingMap[product.title] %> / 5.0 
+                    <span class="stars-bar">★</span>
+                  </p>
+                  <p><%= product.price.toLocaleString() %> VND</p>
+                </a>
+            <% }) %>
+          <% } else { %>
+              <p class="no-products">No products found.</p>
+          <% } %>
+      </div>
+    </div>
+</main>
+
+<%- include('../components/footer.ejs') %>
+
+<!-- JS -->
+<script src="/js/toggleNavbar.js"></script>
+<script src="/js/item.js"></script>
+<script>
+    const item = {
+        _id: '<%= item._id %>',
+        title: '<%= item.title %>',
+        image: '<%= item.image %>',
+        price: '<%= item.price %>',
+    }
+
+    document.querySelectorAll('.fill').forEach(fill => {
+        fill.style.width = fill.dataset.width + '%';
+    });
+
+</script>
+
+</body>
+</html>

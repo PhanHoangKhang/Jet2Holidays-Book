@@ -1,0 +1,261 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --bg-color: #f0f0f0;
+  --header-color: #263650;
+  --title-color: #f5f3c1;
+}
+
+body {
+  background-color: var(--bg-color);
+  font-family: "Poppins", sans-serif;
+}
+
+main {
+  margin-top: 95px;
+}
+
+.title {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 30px;
+  font-weight: bold;
+  position: relative;
+  display: inline-block; /* allows ::after to size with text */
+  left: 50%;
+  transform: translateX(-50%); /* centers the whole block */
+}
+
+.img-cover {
+  height: 350px;
+  overflow: hidden;
+}
+
+.img-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.title::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 2px;
+  width: 60%;
+  background-color: var(--header-color);
+  border-radius: 2px;
+}
+
+.best-list,
+.all-list {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-direction: row;
+  gap: 40px; /* space between items */
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 30px auto;
+  padding: 0;
+  text-align: center;
+}
+
+/* Carousel Styling */
+.carousel-container {
+  position: relative;
+  max-width: 1200px;
+  margin: 30px auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 20px;
+}
+
+.carousel-wrapper {
+  flex: 1;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 40px;
+  transition: transform 0.6s ease-in-out;
+  padding: 10px 0;
+}
+
+.carousel-slide {
+  min-width: calc(33.333% - 27px);
+  flex-shrink: 0;
+}
+
+.book-card {
+  color: black;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+  padding: 15px;
+  text-align: center;
+}
+
+.book-card a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.book-card img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.book-card p {
+  font-size: 16px;
+  margin: 8px 0;
+}
+
+.book-card p:last-child {
+  color: #1d8348;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.book-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.carousel-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--header-color);
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-btn:hover {
+  background-color: #1a2638;
+  transform: scale(1.1);
+}
+
+.carousel-btn:active {
+  transform: scale(0.95);
+}
+
+.carousel-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #ccc;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.indicator.active {
+  width: 30px;
+  background-color: var(--header-color);
+  border-radius: 5px;
+}
+
+.indicator:hover {
+  background-color: #999;
+}
+
+.stars {
+  font-size: 25px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #ffc400;
+}
+
+.see-btn {
+  text-align: center;
+  margin-top: 35px;
+  margin-bottom: 15px;
+}
+
+.see-btn a {
+  text-decoration: none;
+  color: #fff;
+  background-color: var(--header-color);
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 17px;
+  transition: all 0.3s ease;
+}
+
+.see-btn a:hover {
+  background-color: #1a2638;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(38, 54, 80, 0.15);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .carousel-slide {
+    min-width: calc(50% - 20px);
+  }
+}
+
+@media (max-width: 768px) {
+  .carousel-slide {
+    min-width: calc(50% - 20px);
+  }
+
+  .carousel-container {
+    gap: 10px;
+  }
+
+  .book-card img {
+    height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .carousel-slide {
+    min-width: 100%;
+  }
+
+  .carousel-container {
+    gap: 10px;
+  }
+
+  .carousel-btn {
+    width: 35px;
+    height: 35px;
+    font-size: 16px;
+  }
+
+  .book-card img {
+    height: 250px;
+  }
+}

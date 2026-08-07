@@ -1,0 +1,53 @@
+/* Admin Account Action Modal Styles */
+#adminAccountActionModal .modal-content {
+    width: 420px !important;
+    max-width: 90%;
+}
+
+#adminAccountActionModal h3 {
+    margin-bottom: 15px;
+    color: #263650;
+    font-size: 20px;
+}
+
+#adminAccountActionModal p {
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 16px;
+}
+
+/* Button colors based on action type */
+#adminAccountActionModal .cancel-btn {
+    background: #2ecc71;
+    color: #fff;
+}
+
+#adminAccountActionModal .cancel-btn:hover {
+    background: #27ae60;
+}
+
+#adminAccountActionModal .add-btn {
+    background: #c0392b;
+    color: #fff;
+}
+
+#adminAccountActionModal .add-btn:hover {
+    background: #e74c3c;
+}
+
+/* For activate actions, reverse the colors */
+#adminAccountActionModal.activate-action .cancel-btn {
+    background: #c0392b;
+}
+
+#adminAccountActionModal.activate-action .cancel-btn:hover {
+    background: #e74c3c;
+}
+
+#adminAccountActionModal.activate-action .add-btn {
+    background: #2ecc71;
+}
+
+#adminAccountActionModal.activate-action .add-btn:hover {
+    background: #27ae60;
+}

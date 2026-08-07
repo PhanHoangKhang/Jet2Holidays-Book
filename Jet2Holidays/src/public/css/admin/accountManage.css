@@ -1,0 +1,307 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --bg-color: #F0F0F0;
+  --header-color: #263650;
+  --title-color: #f5f3c1;
+}
+
+body {
+  background-color: var(--bg-color);
+  font-family: 'Poppins', sans-serif;
+}
+
+#account-container {
+    margin-top: 30px;
+}
+
+.menu-content .account-list {
+    font-size: 22px;
+    font-weight: bold;
+    margin-left: 30px;
+}
+
+.account-search {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.search-field-acc {
+  position: relative;
+  width: 435px;
+}
+
+.search-field-acc button {
+  position: absolute;
+  top: 50%;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+.search-field-acc input {
+  padding: 14px 45px 14px 20px; 
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  width: 100%;
+}
+
+/* Style the clear button (X) that appears in search inputs */
+.search-field-acc input[type="search"]::-webkit-search-cancel-button {
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  width: 18px;
+  background-image: url('../assets/delete-icon.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  margin-right: 8px;
+  padding-right: 8px;
+  border-right: 1px solid #ccc;
+}
+
+.search-field-acc img {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 25px;
+  height: 25px;
+  cursor: pointer;
+}
+
+.acc {
+  display: grid;
+  grid-template-columns: 0.1fr 0.4fr 0.4fr 0.2fr 0.2fr 0.1fr;
+  align-items: center;
+  padding: 15px 18px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: 0.2s ease;
+}
+
+.acc:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Avatar circle */
+.acc-img {
+  width: 50px;
+  height: 50px;
+  background: #263650;
+  color: var(--title-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.acc-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Name + Email */
+.acc-name {
+  font-weight: 600;
+  color: #263650;
+}
+
+.acc-email {
+  color: #666;
+  font-size: 0.9rem;
+}
+/* Status badge */
+.acc-status {
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  border-radius: 8px;
+  background: #eee;
+}
+
+.acc-status.active {
+  background: #d1f8d1;
+  color: #1d8a1d;
+}
+
+.acc-status.inactive {
+  background: #ffd6d6;
+  color: #d13b3b;
+}
+
+.acc-btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: 0.2s ease;
+    margin: 0px 40px;
+}
+
+.btn-deactive {
+    background: #ff4d4d;
+    color: white;
+}
+
+.btn-deactive:hover {
+    background: #d63a3a;
+}
+
+.btn-active {
+    background: #1d8a1d;
+    color: white;
+}
+
+.btn-active:hover {
+    background: #bff0bf;
+}
+
+.acc-delete-btn {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    background: #ff6b6b;
+    transition: 0.2s ease;
+    color: white;
+}
+
+.acc-delete-btn:hover {
+    background: #d63a3a;
+    transform: scale(1.1);
+}
+
+@media (max-width: 992px) {
+  .account-search {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-left: 30px;
+  }
+
+  .search-field input {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .acc {
+    grid-template-columns: 60px 1fr;
+    grid-template-areas:
+      "avatar name"
+      "avatar email"
+      "status status"
+      "button button";
+    row-gap: 10px;
+  }
+
+  .acc-img {
+    grid-area: avatar;
+  }
+
+  .acc-name {
+    grid-area: name;
+  }
+
+  .acc-email {
+    grid-area: email;
+  }
+
+  .acc-status {
+    grid-area: status;
+    width: fit-content;
+  }
+
+  .acc-btn {
+    grid-area: button;
+    margin: 0;
+    width: fit-content;
+  }
+}
+
+@media (max-width: 600px) {
+  .menu-content .account-list {
+    margin-left: 15px;
+    font-size: 20px;
+  }
+
+  .account-search {
+    margin-left: 15px;
+    margin-right: 15px;
+  }
+
+  .search-field input {
+    width: 100%;
+  }
+
+  #account-container {
+    padding: 0 15px;
+  }
+
+  .acc {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "avatar"
+      "name"
+      "email"
+      "status"
+      "button";
+    padding: 16px;
+  }
+
+  .acc-img {
+    justify-self: flex-start;
+  }
+
+  .acc-status {
+    width: fit-content;
+  }
+
+  .acc-btn {
+    width: 100%;
+    margin: 8px 0 0;
+    text-align: center;
+  }
+}
+
+@media (max-width: 400px) {
+  .acc-name {
+    font-size: 15px;
+  }
+
+  .acc-email {
+    font-size: 13px;
+    word-break: break-all;
+  }
+
+  .acc-status {
+    font-size: 13px;
+    padding: 5px 8px;
+  }
+
+  .acc-btn {
+    font-size: 14px;
+    padding: 10px;
+  }
+}

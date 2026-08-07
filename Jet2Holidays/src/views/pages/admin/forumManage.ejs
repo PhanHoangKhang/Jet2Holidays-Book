@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum Management - Jet2Holidays Bookstore</title>
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+
+    <link rel="stylesheet" href="/css/admin/admin.css">
+    <link rel="stylesheet" href="/css/admin/forumManage.css">
+    <link rel="stylesheet" href="/css/admin/adminHeader.css">
+</head>
+<body>
+    <%- include('../../components/adminHeader.ejs') %>
+
+    <main>
+        <div class="admin-menu">
+            <div class="item-menu">
+                <a href="/admin">Book Management</a>
+                <a href="/admin/account-manage">Account Management</a>
+                <a href="/admin/orders">Order Management</a>
+                <a href="/admin/forum-manage">Forum Management</a>
+            </div>
+            <div class="account-and-logout">
+                <a href="/admin/account">Admin account</a>
+                <button id="add-modal-btn">Log Out</button>
+            </div> 
+        </div>
+
+        <div class="menu-content">
+            <div class="forum-header">
+                <div class="forum-tabs">
+                    <button class="tab-btn active" data-tab="threads">Threads</button>
+                    <button class="tab-btn" data-tab="replies">Replies</button>
+                    <button class="tab-btn" data-tab="nested-replies">Nested Replies</button>
+                    <button class="tab-btn" data-tab="archived">Archived</button>
+                </div>
+                <div class="search-field">
+                    <form class="search-point" id="searchForm">
+                        <input type="search" placeholder="Search..." name="search" id="searchInput">
+                        <button type="submit"><img src="/assets/search-icon.png"></button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Threads Tab -->
+            <div id="threads-content" class="tab-content active">
+                <div class="forum-list">
+                    <% if (threads && threads.length > 0) { %>
+                        <% threads.forEach(thread => { %>
+                            <div class="forum-item" data-id="<%= thread._id %>">
+                                <div class="forum-item-header">
+                                    <div class="forum-info">
+                                        <h3 class="forum-title">
+                                            <a href="/forum/discussion/<%= thread.communityId %>/thread/<%= thread._id %>" target="_blank">
+                                                <%= thread.title %>
+                                            </a>
+                                        </h3>
+                                        <p class="forum-meta">
+                                            By <%= thread.author?.username || 'Unknown' %> • 
+                                            <%= new Date(thread.createdAt).toLocaleDateString() %> •
+                                            <%= thread.views %> views • 
+                                            <%= thread.comments %> comments
+                                        </p>
+                                        <p class="forum-community">Community: <strong><%= thread.communityId %></strong></p>
+                                    </div>
+                                    <div class="forum-actions">
+                                        <% if (thread.isArchived) { %>
+                                            <span class="status-badge archived">Archived</span>
+                                            <button class="action-btn unarchive-btn" data-id="<%= thread._id %>" data-type="thread">
+                                                Unarchive
+                                            </button>
+                                        <% } else { %>
+                                            <span class="status-badge active">Active</span>
+                                            <button class="action-btn archive-btn" data-id="<%= thread._id %>" data-type="thread">
+                                                Archive
+                                            </button>
+                                        <% } %>
+                                    </div>
+                                </div>
+                                <% if (thread.content) { %>
+                                    <p class="forum-content"><%= thread.content.substring(0, 150) %><%= thread.content.length > 150 ? '...' : '' %></p>
+                                <% } %>
+                            </div>
+                        <% }) %>
+                    <% } else { %>
+                        <p class="no-data">No threads found.</p>
+                    <% } %>
+                </div>
+            </div>
+
+            <!-- Replies Tab -->
+            <div id="replies-content" class="tab-content">
+                <div class="forum-list">
+                    <% if (replies && replies.length > 0) { %>
+                        <% replies.forEach(reply => { %>
+                            <div class="forum-item" data-id="<%= reply._id %>">
+                                <div class="forum-item-header">
+                                    <div class="forum-info">
+                                        <p class="forum-meta">
+                                            Reply by <%= reply.author?.username || 'Unknown' %> • 
+                                            <%= new Date(reply.createdAt).toLocaleDateString() %>
+                                        </p>
+                                        <p class="forum-thread">
+                                            On thread: 
+                                            <% if (reply.threadId && reply.threadId.communityId) { %>
+                                                <a href="/forum/discussion/<%= reply.threadId.communityId %>/thread/<%= reply.threadId._id %>" target="_blank">
+                                                    <strong><%= reply.threadId.title %></strong>
+                                                </a>
+                                            <% } else { %>
+                                                <strong>Deleted Thread</strong>
+                                            <% } %>
+                                        </p>
+                                    </div>
+                                    <div class="forum-actions">
+                                        <% if (reply.isArchived) { %>
+                                            <span class="status-badge archived">Archived</span>
+                                            <button class="action-btn unarchive-btn" data-id="<%= reply._id %>" data-type="reply">
+                                                Unarchive
+                                            </button>
+                                        <% } else { %>
+                                            <span class="status-badge active">Active</span>
+                                            <button class="action-btn archive-btn" data-id="<%= reply._id %>" data-type="reply">
+                                                Archive
+                                            </button>
+                                        <% } %>
+                                    </div>
+                                </div>
+                                <p class="forum-content"><%= reply.content.substring(0, 200) %><%= reply.content.length > 200 ? '...' : '' %></p>
+                            </div>
+                        <% }) %>
+                    <% } else { %>
+                        <p class="no-data">No replies found.</p>
+                    <% } %>
+                </div>
+            </div>
+
+            <!-- Nested Replies Tab -->
+            <div id="nested-replies-content" class="tab-content">
+                <div class="forum-list">
+                    <% if (nestedReplies && nestedReplies.length > 0) { %>
+                        <% nestedReplies.forEach(nestedReply => { %>
+                            <div class="forum-item" data-id="<%= nestedReply._id %>">
+                                <div class="forum-item-header">
+                                    <div class="forum-info">
+                                        <p class="forum-meta">
+                                            Nested reply by <%= nestedReply.author?.username || 'Unknown' %> • 
+                                            <%= new Date(nestedReply.createdAt).toLocaleDateString() %>
+                                        </p>
+                                        <p class="forum-thread">
+                                            In reply to: <strong><%= nestedReply.replyId?.content ? (nestedReply.replyId.content.substring(0, 50) + (nestedReply.replyId.content.length > 50 ? '...' : '')) : 'Deleted Reply' %></strong>
+                                            <% if (nestedReply.replyId?.threadId?.communityId) { %>
+                                                • <a href="/forum/discussion/<%= nestedReply.replyId.threadId.communityId %>/thread/<%= nestedReply.replyId.threadId._id %>" target="_blank">View Thread</a>
+                                            <% } %>
+                                        </p>
+                                    </div>
+                                    <div class="forum-actions">
+                                        <% if (nestedReply.isArchived) { %>
+                                            <span class="status-badge archived">Archived</span>
+                                            <button class="action-btn unarchive-btn" data-id="<%= nestedReply._id %>" data-type="nested-reply">
+                                                Unarchive
+                                            </button>
+                                        <% } else { %>
+                                            <span class="status-badge active">Active</span>
+                                            <button class="action-btn archive-btn" data-id="<%= nestedReply._id %>" data-type="nested-reply">
+                                                Archive
+                                            </button>
+                                        <% } %>
+                                    </div>
+                                </div>
+                                <p class="forum-content"><%= nestedReply.content.substring(0, 200) %><%= nestedReply.content.length > 200 ? '...' : '' %></p>
+                            </div>
+                        <% }) %>
+                    <% } else { %>
+                        <p class="no-data">No nested replies found.</p>
+                    <% } %>
+                </div>
+            </div>
+
+            <!-- Archived Tab -->
+            <div id="archived-content" class="tab-content">
+                <div class="archived-sections">
+                    <!-- Archived Threads -->
+                    <div class="archived-section">
+                        <h3>Archived Threads</h3>
+                        <div class="forum-list">
+                            <% if (archivedThreads && archivedThreads.length > 0) { %>
+                                <% archivedThreads.forEach(thread => { %>
+                                    <div class="forum-item" data-id="<%= thread._id %>">
+                                        <div class="forum-item-header">
+                                            <div class="forum-info">
+                                                <h3 class="forum-title">
+                                                    <a href="/forum/discussion/<%= thread.communityId %>/thread/<%= thread._id %>" target="_blank">
+                                                        <%= thread.title %>
+                                                    </a>
+                                                </h3>
+                                                <p class="forum-meta">
+                                                    By <%= thread.author?.username || 'Unknown' %> • 
+                                                    <%= new Date(thread.createdAt).toLocaleDateString() %> •
+                                                    Archived: <%= new Date(thread.archivedAt).toLocaleDateString() %>
+                                                </p>
+                                                <p class="forum-community">Community: <strong><%= thread.communityId %></strong></p>
+                                            </div>
+                                            <div class="forum-actions">
+                                                <span class="status-badge archived">Archived</span>
+                                                <button class="action-btn unarchive-btn" data-id="<%= thread._id %>" data-type="thread">
+                                                    Unarchive
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <% if (thread.content) { %>
+                                            <p class="forum-content"><%= thread.content.substring(0, 150) %><%= thread.content.length > 150 ? '...' : '' %></p>
+                                        <% } %>
+                                    </div>
+                                <% }) %>
+                            <% } else { %>
+                                <p class="no-data">No archived threads.</p>
+                            <% } %>
+                        </div>
+                    </div>
+
+                    <!-- Archived Replies -->
+                    <div class="archived-section">
+                        <h3>Archived Replies</h3>
+                        <div class="forum-list">
+                            <% if (archivedReplies && archivedReplies.length > 0) { %>
+                                <% archivedReplies.forEach(reply => { %>
+                                    <div class="forum-item" data-id="<%= reply._id %>">
+                                        <div class="forum-item-header">
+                                            <div class="forum-info">
+                                                <p class="forum-meta">
+                                                    Reply by <%= reply.author?.username || 'Unknown' %> • 
+                                                    <%= new Date(reply.createdAt).toLocaleDateString() %> •
+                                                    Archived: <%= new Date(reply.archivedAt).toLocaleDateString() %>
+                                                </p>
+                                                <p class="forum-thread">
+                                                    On thread: 
+                                                    <% if (reply.threadId && reply.threadId.communityId) { %>
+                                                        <a href="/forum/discussion/<%= reply.threadId.communityId %>/thread/<%= reply.threadId._id %>" target="_blank">
+                                                            <strong><%= reply.threadId.title %></strong>
+                                                        </a>
+                                                    <% } else { %>
+                                                        <strong>Deleted Thread</strong>
+                                                    <% } %>
+                                                </p>
+                                            </div>
+                                            <div class="forum-actions">
+                                                <span class="status-badge archived">Archived</span>
+                                                <button class="action-btn unarchive-btn" data-id="<%= reply._id %>" data-type="reply">
+                                                    Unarchive
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <p class="forum-content"><%= reply.content.substring(0, 200) %><%= reply.content.length > 200 ? '...' : '' %></p>
+                                    </div>
+                                <% }) %>
+                            <% } else { %>
+                                <p class="no-data">No archived replies.</p>
+                            <% } %>
+                        </div>
+                    </div>
+
+                    <!-- Archived Nested Replies -->
+                    <div class="archived-section">
+                        <h3>Archived Nested Replies</h3>
+                        <div class="forum-list">
+                            <% if (archivedNestedReplies && archivedNestedReplies.length > 0) { %>
+                                <% archivedNestedReplies.forEach(nestedReply => { %>
+                                    <div class="forum-item" data-id="<%= nestedReply._id %>">
+                                        <div class="forum-item-header">
+                                            <div class="forum-info">
+                                                <p class="forum-meta">
+                                                    Nested reply by <%= nestedReply.author?.username || 'Unknown' %> • 
+                                                    <%= new Date(nestedReply.createdAt).toLocaleDateString() %> •
+                                                    Archived: <%= new Date(nestedReply.archivedAt).toLocaleDateString() %>
+                                                </p>
+                                                <p class="forum-thread">
+                                                    In reply to: <strong><%= nestedReply.replyId?.content ? (nestedReply.replyId.content.substring(0, 50) + (nestedReply.replyId.content.length > 50 ? '...' : '')) : 'Deleted Reply' %></strong>
+                                                    <% if (nestedReply.replyId?.threadId?.communityId) { %>
+                                                        • <a href="/forum/discussion/<%= nestedReply.replyId.threadId.communityId %>/thread/<%= nestedReply.replyId.threadId._id %>" target="_blank">View Thread</a>
+                                                    <% } %>
+                                                </p>
+                                            </div>
+                                            <div class="forum-actions">
+                                                <span class="status-badge archived">Archived</span>
+                                                <button class="action-btn unarchive-btn" data-id="<%= nestedReply._id %>" data-type="nested-reply">
+                                                    Unarchive
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <p class="forum-content"><%= nestedReply.content.substring(0, 200) %><%= nestedReply.content.length > 200 ? '...' : '' %></p>
+                                    </div>
+                                <% }) %>
+                            <% } else { %>
+                                <p class="no-data">No archived nested replies.</p>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <%- include('../../components/logOutModal.ejs') %>
+        <%- include('../../components/adminAccountActionModal.ejs') %>
+    </main>
+
+<script>
+    const threadsData = JSON.parse(`<%- JSON.stringify(threads || []) %>`);
+    const repliesData = JSON.parse(`<%- JSON.stringify(replies || []) %>`);
+    const nestedRepliesData = JSON.parse(`<%- JSON.stringify(nestedReplies || []) %>`);
+</script>
+<script src="/js/admin/forumManage.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jet2Holidays Bookstore</title>
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+
+    <link rel="stylesheet" href="/css/admin/admin.css">
+    <link rel="stylesheet" href="/css/admin/accountManage.css">
+    <link rel="stylesheet" href="/css/admin/adminHeader.css">
+</head>
+<body>
+    <%- include('../../components/adminHeader.ejs') %>
+
+    <main>
+        <div class="admin-menu">
+            <div class="item-menu">
+                <a href="/admin">Book Management</a>
+                <a href="/admin/account-manage">Account Management</a>
+                <a href="/admin/orders">Order Management</a>
+                <a href="/admin/forum-manage">Forum Management</a>
+            </div>
+            <div class="account-and-logout">
+                <a href="/admin/account">Admin account</a>
+                <button id="add-modal-btn">Log Out</button>
+            </div> 
+        </div>
+
+        <div class="menu-content">
+            <div class="account-search">
+                <p class="account-list">Account List</p>
+                <div class="search-field-acc">
+                    <form class="search-point" action="/admin/account-manage" method="GET">
+                        <input class="search-account" type="search" placeholder="Search for accounts by email or username" name="search">
+                        <button type="submit"><img src="/assets/search-icon.png"></button>
+                    </form>
+                </div>
+            </div>
+            
+           
+            <div id="account-container">
+                 <% users.forEach(acc => { %>
+                    <div class="acc">
+                        <div class="acc-img">
+                            <% if (acc.avatar) { %>
+                            <img src="<%= acc.avatar %>" alt="avatar" class="img-avatar">
+                            <% } else { %>
+                            <span><%= acc.username.trim().charAt(0).toUpperCase() %></span>
+                            <% } %>
+                        </div>
+
+                        <a href="/admin/view-user-account/<%= acc._id %>" class="acc-name">
+                            <%= acc.username %>
+                        </a>
+                        <p class="acc-email"><%= acc.email %></p>
+                        <p class="acc-status">
+                            <%= acc.isActive ? 'Active' : 'Inactive' %>
+                        </p>
+                        <button class="acc-btn <%= acc.isActive ? 'btn-deactive' : 'btn-active' %>">
+                            <%= acc.isActive ? 'Deactivate' : 'Activate' %>
+                        </button>
+                    </div>
+                <% }) %>
+            </div>
+        </div>
+        <%- include('../../components/logOutModal.ejs') %>
+        <%- include('../../components/confirmLockUserModal.ejs') %>
+        <%- include('../../components/adminAccountActionModal.ejs') %>
+    </main>
+
+<script>
+    const accounts = JSON.parse(`<%- JSON.stringify(users) %>`);
+</script>
+<script src="/js/admin/accountManage.js"></script>
+<script src="/js/admin/lockmodal.js"></script>
+    
+</body>
+</html>

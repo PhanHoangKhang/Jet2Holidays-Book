@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jet2Holidays Bookstore</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/community.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    
+    <%- include('../components/user-injection.ejs') %>
+</head>
+<body>
+
+<%- include('../components/navbar.ejs') %>
+
+  <main>
+    <div class="forum-header">
+      <h1>Jet2Holidays Community</h1>
+      <p>
+          Join the Jet2Holidays Community - where readers, students, and <br>
+          teachers share ideas, recommend books, and grow together!
+      </p>
+    </div>
+    <div class="container">
+      <section class="breadcrumb">
+        <ul>
+          <li>
+            <a href="/">
+              <img src="/assets/home.png">
+              <strong>Home</strong>
+            </a>
+          </li>
+          <li>
+            <a href="/forum">
+              <strong>Discussion</strong>
+            </a>
+          </li>
+          <li><%= community.name %></li>
+        </ul>
+      </section>
+
+      <div class="content-wrapper">
+        <div class="left-content">
+          <section class="filter">
+            <h3>Sorted By</h3>
+            <div class="filter-controls">
+              <select class="filter-dropdown" id="topicFilter">
+                <% communities.forEach(comm => { %>
+                  <option value="<%= comm.id %>" <%= comm.id === community.id ? 'selected' : '' %>><%= comm.name %></option>
+                <% }) %>
+              </select>
+              <select class="filter-dropdown" id="sortFilter">
+                <option value="recent" <%= sort === 'recent' || !sort ? 'selected' : '' %>>Recent post</option>
+                <option value="oldest" <%= sort === 'oldest' ? 'selected' : '' %>>Oldest post</option>
+              </select>
+              <button class="filter-btn">Filter</button>
+            </div>
+          </section>
+
+          <article class="threads">
+            <h2>Topic</h2>
+            
+            <% if (threads && threads.length > 0) { %>
+              <% threads.forEach(thread => { %>
+                <a href="/forum/discussion/<%= community.id %>/thread/<%= thread._id %>" class="thread-link">
+                  <div class="thread-item">
+                    <img src="<%= thread.author?.avatar || '/assets/user.png' %>" alt="User Avatar" class="thread-avatar">
+                    <div class="thread-content">
+                      <h3 class="thread-title"><%= thread.title %></h3>
+                      <div class="thread-meta">
+                        <span><strong>Author:</strong> <span class="author-name"><%= thread.author?.name || thread.author %></span></span>
+                        <span><strong>Type:</strong> <%= community.name %></span>
+                      </div>
+                      <p class="thread-date">Created: <%= thread.createdAt %></p>
+                    </div>
+                    <div class="thread-stats">
+                      <div class="stat-item">
+                        <img src="/assets/eye.png" alt="Views">
+                        <span><%= thread.views %></span>
+                      </div>
+                      <div class="stat-item">
+                        <img src="/assets/like.png" alt="Likes">
+                        <span><%= thread.likes %></span>
+                      </div>
+                      <div class="stat-item">
+                        <img src="/assets/chat.png" alt="Comments">
+                        <span><%= thread.comments %></span>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              <% }) %>
+            <% } else { %>
+              <p class="no-threads">No threads found in this community.</p>
+            <% } %>
+
+          </article>
+        </div>
+
+        <aside class="side-container">
+          <button class="start-discussion-btn">Start a Discussion</button>
+          
+          <hr class="sidebar-divider">
+          
+          <div class="search-box">
+            <h3>Search</h3>
+            <form action="/forum/search" method="GET" class="search-input-wrapper">
+              <input type="search" name="q" placeholder="Search in <%= community.name %>" required>
+              <input type="hidden" name="community" value="<%= community.id %>">
+              <button type="submit" style="background: none; border: none; cursor: pointer; padding: 0; display: flex; align-items: center;">
+                <img src="/assets/search-icon.png" alt="Search">
+              </button>
+            </form>
+            
+            <% if (user) { %>
+            <div class="my-discussions-filter">
+              <label class="checkbox-container">
+                <input type="checkbox" id="myDiscussionsCheckbox">
+                <span class="checkmark"></span>
+                <span class="checkbox-label">Show only my discussions</span>
+              </label>
+            </div>
+            <% } %>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Discussion Modal -->
+  <div id="discussionModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Start a New Discussion</h2>
+        <span class="close-modal">&times;</span>
+      </div>
+      <form id="discussionForm" class="discussion-form">
+        <div class="form-group">
+          <label for="discussionTitle">Title *</label>
+          <input type="text" id="discussionTitle" name="title" placeholder="Enter discussion title" required>
+        </div>
+
+        <div class="form-group">
+          <label for="discussionContent">Content *</label>
+          <textarea id="discussionContent" name="content" rows="8" placeholder="Share your thoughts..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="discussionImage">Image (Optional)</label>
+          <input type="file" id="discussionImage" name="image" accept="image/*">
+          <small>Upload an image to include in your discussion</small>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="cancel-btn">Cancel</button>
+          <button type="submit" class="submit-btn">Post Discussion</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+<%- include('../components/footer.ejs') %>
+
+  <script src="/js/user-data.js"></script>
+  <script src="/js/toggleNavbar.js"></script>
+  <script src="/js/currentUser.js"></script>
+  <script src="/js/discussionForm.js"></script>
+  <script src="/js/communityFilter.js"></script>
+  <script src="/js/preventCache.js"></script>
+</body>
+</html>

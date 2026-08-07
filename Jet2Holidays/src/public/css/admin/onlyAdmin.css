@@ -1,0 +1,91 @@
+.access-denied-wrapper {
+  min-height: 50vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #f0f0f0, #e6ebf5);
+  margin-top: 130px;
+}
+
+.access-card {
+  background: #ffffff;
+  max-width: 420px;
+  width: 100%;
+  padding: 40px 30px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  animation: fadeIn 0.4s ease;
+}
+
+.access-card .icon {
+  font-size: 60px;
+  margin-bottom: 15px;
+}
+
+.access-card h1 {
+  font-size: 28px;
+  color: #263650;
+  margin-bottom: 5px;
+}
+
+.access-card .subtitle {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 20px;
+}
+
+.access-card .message {
+  font-size: 15px;
+  color: #444;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.btn-primary {
+  background-color: #263650;
+  color: #f5f3c1;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-outline {
+  border: 1px solid #263650;
+  color: #263650;
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background: #263650;
+  color: #f5f3c1;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

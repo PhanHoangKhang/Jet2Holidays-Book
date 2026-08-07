@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= item.title %> - Review & Rating</title>
+
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+
+    <link rel="stylesheet" href="/css/MyReview.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/thread-detail.css">
+</head>
+
+<body>
+
+<%- include('../components/navbar.ejs') %>
+
+<main>
+    <!-- LEFT MENU -->
+    <div class="menu-book">
+        <div class="menu-book-title">
+            <p>Menu</p>
+        </div>
+        <div class="menu-categories">
+            <a href="/shopping?feature=best-seller">Best seller</a>
+            <a href="/shopping?feature=new-in">New In</a>
+            <a href="/shopping?feature=all-books">All books</a>
+        </div>
+    </div>
+
+    <!-- BREADCRUMB -->
+    <section class="breadcrumb">
+        <ul>
+          <li>
+            <a href="/home">
+              <img src="/assets/home.png">
+              <strong>Home</strong>
+            </a>
+          </li>
+          <li>
+            <a href="/shopping"><strong>Shopping</strong></a>
+          </li>
+          <li>
+            <a href="/shopping/item/<%= item._id %>">
+                <strong><%= item.title %> - <%= item.author %></strong>
+            </a>
+          </li>
+          <li>Review & Rating</li>
+        </ul>
+    </section>
+
+    <!-- PRODUCT INFO -->
+    <div class="item">
+        <div class="item-info">
+            <div class="item-info-img">
+                <img src="<%= item.image %>" alt="<%= item.title %>">
+            </div>
+
+            <div class="item-info-text">
+                <p id="item-title"><%= item.title %> - <%= item.author %></p>
+                <br>
+                <p>Author: <%= item.author %> || Status: <span class="available-text">Available</span></p>
+                <br>
+                 <% 
+                    const review = reviews.filter(r => r.bookTitle === item.title);
+                    let totalRating = 0;
+
+                    review.forEach(r => {
+                        totalRating += Math.floor(r.rating);
+                    });
+
+                    const avg = review.length > 0 
+                     ? (totalRating / review.length).toFixed(1) 
+                    : "0.0";
+                 %>
+
+                <p id="rate">
+                    <%= avg %> / 5.0 
+                    <span class="stars">★</span>
+                </p>
+
+                <br>
+                <p id="price"><%= item.price.toLocaleString() %> VND</p>
+                <br>
+
+                <a href="/shopping/item/<%= item._id %>"><-- Back To Item Page</a>
+            </div>
+        </div>
+             <!-- LEFT: Review Summary -->
+            <section class="review-summary">
+                <h2>Review</h2>
+
+                <div class="summary-box">
+                    <div class="average-rating">
+                        <p class="avg-number"><%= avg %>/5 <span class="stars">★</span></p>
+                        <p class="total-reviewers"><%= review.length %> reviewers</p>
+                    </div>
+
+                    <%
+                        const totalReviews = review.length;
+
+                        const ratingCount = {
+                            1: 0,
+                            2: 0,
+                            3: 0,
+                            4: 0,
+                            5: 0
+                        };
+
+                        review.forEach(r => {
+                            const rating = Math.floor(r.rating);
+                            if (ratingCount[rating] !== undefined) {
+                                ratingCount[rating]++;
+                            }
+                        });
+
+                        function percent(star) {
+                            if (totalReviews === 0) return 0;
+                            return Math.round((ratingCount[star] / totalReviews) * 100);
+                        }
+                    %>
+
+
+                    <div class="rating-bars">
+                        <% [5,4,3,2,1].forEach(star => { %>
+                            <div class="bar">
+                                <span>
+                                    <%= star %> <span class="stars-bar">★</span>
+                                </span>
+
+                                <div class="track">
+                                    <div class="fill" data-width="<%= percent(star) %>">
+                                    </div>
+                                </div>
+
+                                <span><%= percent(star) %>%</span>
+                            </div>
+                        <% }) %>
+                    </div>
+                </div>
+            </section>
+        <% if (mode === 'view') { %>
+            <a class="ratingBtn" href="/rating/item/<%= item._id %>?mode=rate">
+                <button>Rate Your Experiences</button>
+            </a>
+        <% } else if (mode === 'rate') { %>
+            <div class="review">
+                <p class="your-review">Add Your Review</p>
+                <!-- USER REVIEW FORM -->
+                <div class="review-section">
+
+                    <form class="review-form" method="post" enctype="multipart/form-data" action="/rating/item/<%= item._id %>">
+                        <section class="star-rating">
+                            <span class="star" data-value="1">☆</span>
+                            <span class="star" data-value="2">☆</span>
+                            <span class="star" data-value="3">☆</span>
+                            <span class="star" data-value="4">☆</span>
+                            <span class="star" data-value="5">☆</span>
+                        </section>
+
+                        <section>
+                            <label for="title">Title:</label>
+                            <br>
+                            <input id="title" name="title" type="text" class="review-title" placeholder="Title" required>
+                        </section>
+                        
+                        <div class="textarea-wrapper">
+                            <section class="comment-section">
+                                <label for="comment">Comment:</label>
+                                <textarea name="comment" id="comment" class="review-textarea" placeholder="Write your review here" required></textarea>
+                            </section>
+                        </div>
+
+                        <section class="image-upload-section">
+                                <label for="image">Image:</label>
+                                <input type="file" accept="image/*" id="imageInput" name="image" hidden>
+                                <div id="imagePreview" class="preview-container"></div>
+                                <button type="button" class="add-pictures-btn" id="openImagePicker">📷 Add Image</button> 
+                        </section>
+
+                        <div class="form-footer">
+                            <button class="post-btn" type="submit">Post</button>
+                        </div>
+                    </form>
+                    
+	                    <a class="btn-back" href="/rating/item/<%= item._id %>?mode=view">
+	                        <button class="back-btn">Back</button>
+	                    </a>
+	                </div>
+	            </div>
+	        <% } else if (mode === 'edit' && editReview) { %>
+	            <div class="review">
+	                <p class="your-review">Edit Your Review</p>
+	                <div class="review-section">
+	                    <form class="review-form" method="post" enctype="multipart/form-data" action="/rating/item/<%= item._id %>/review/<%= editReview.id %>">
+	                        <input type="hidden" name="initialRating" value="<%= Math.floor(editReview.rating) %>">
+	
+	                        <section class="star-rating">
+	                            <span class="star" data-value="1">☆</span>
+	                            <span class="star" data-value="2">☆</span>
+	                            <span class="star" data-value="3">☆</span>
+	                            <span class="star" data-value="4">☆</span>
+	                            <span class="star" data-value="5">☆</span>
+	                        </section>
+	
+	                        <section>
+	                            <label for="title">Title:</label>
+	                            <br>
+	                            <input id="title" name="title" type="text" class="review-title" placeholder="Title" value="<%= editReview.title %>" required>
+	                        </section>
+	                        
+	                        <div class="textarea-wrapper">
+	                            <section class="comment-section">
+	                                <label for="comment">Comment:</label>
+	                                <textarea name="comment" id="comment" class="review-textarea" placeholder="Write your review here" required><%= editReview.text %></textarea>
+	                            </section>
+	                        </div>
+
+                            <section class="image-upload-section">
+                                <label for="image">Image:</label>
+                                <input type="file" accept="image/*" id="imageInput" name="image" hidden>
+                                <div id="imagePreview" class="preview-container"></div>
+                                <button type="button" class="add-pictures-btn" id="openImagePicker">📷 Add Image</button> 
+                            </section>
+	
+	                        <div class="form-footer">
+	                            <button class="post-btn" type="submit">Save Changes</button>
+	                        </div>
+	                    </form>
+	                    
+	                    <a class="btn-back" href="/rating/item/<%= item._id %>?mode=view">
+	                        <button class="back-btn">Cancel</button>
+	                    </a>
+	                </div>
+	            </div>
+	        <% } %>
+        <div class="users-comment">
+            <p class="other-reviews">
+                Your reviews 
+                <span>(<%= review.filter(r => r.userEmail === currentUser.email).length %> comments)</span>
+            </p>
+
+          <% review.filter(r => r.userEmail === currentUser.email).forEach(review => { %>
+            <div class="comment-card" data-days="<%= review.daysAgo %>" data-rating="<%= review.rating %>" data-review-id="<%= review.id %>" data-user-email="<%= review.userEmail %>">
+              <div class="comment-header">
+                <img src="<%= review.avatar || '/assets/user.png' %>" alt="User Avatar" class="avatar">
+                <div class="user-info">
+                  <span class="username"><%= review.username %></span>
+                  <span class="time-ago">(<%= review.daysAgo %> days ago)</span>
+                </div>
+                <% if (currentUser && currentUser.email === review.userEmail) { %>
+                  <a class="edit-review-btn" href="/rating/item/<%= item._id %>?mode=edit&reviewId=<%= review.id %>">Edit</a>
+                  <button class="delete-review-btn" data-review-id="<%= review.id %>">🗑️ Delete</button>
+                <% } %>
+              </div>
+
+              <div class="comment-rating">
+                <%= Math.floor(review.rating) %>/5 
+                <span class="stars-bar">
+                    <% 
+                        const fullStars = Math.floor(review.rating);
+                    %>
+                    <% for (let i = 1; i <= fullStars; i++) { %>
+                        ★
+                    <% } %>
+                    <%const defaultStars = 5 - fullStars;%>
+
+                    <% for (let j = 1; j <= defaultStars; j++) { %>
+                      ☆
+                    <% } %>
+                </span>
+              </div>
+              <p class="title-comment"><%= review.title %></p>
+              <p class="comment-text"><%= review.text %></p>
+              <% if (review.image) { %>
+                <img src="<%= review.image %>" alt="Review image" style="max-width: 100%; margin-top: 10px; border-radius: 8px;">
+              <% } %>
+            </div>
+          <% }) %>
+        </div> 
+
+        <!-- OTHER REVIEWS SECTION -->
+        <div class="more-comments">
+          <p class="other-reviews">
+            Other reviews 
+            <span>(<%= review.filter(r => r.userEmail !== currentUser.email).length %> comments)</span>
+          </p>
+
+          <% 
+            function capitalize(str) {
+                if (!str) {
+                    return ''
+                }
+                str = str.trim()
+                return str[0].toUpperCase() + str.substring(1).toLowerCase()
+            }
+           %>
+
+          <p class="sort-by">Sort by: <span>Default</span></p>
+        </div>
+
+        <!-- SEARCH REVIEWS -->
+        <div class="search-reviews">
+          <input type="text" id="reviewSearchInput" placeholder="Search by title, reviewer name, or content...">
+          <button id="clearSearchBtn" style="display: none;">Clear</button>
+        </div>
+        <p id="searchResultsCount" style="width: 95%; margin: 0 auto; font-size: 14px; color: #666; display: none;"></p>
+
+        <div class="sorting-options">
+            <button data-sort="latest">Latest</button>
+            <button data-sort="oldest">Oldest</button>
+            <button data-sort="positive">Most Positive</button>
+            <button data-sort="negative">Most Negative</button>
+        </div>
+        <!-- USER COMMENTS -->
+        <div class="users-comment">
+
+          <% review.filter(r => r.userEmail !== currentUser.email).forEach(review => { %>
+            <div class="comment-card" data-days="<%= review.daysAgo %>" data-rating="<%= review.rating %>" data-review-id="<%= review.id %>" data-user-email="<%= review.userEmail %>">
+              <div class="comment-header">
+                <% if (review.avatar && (review.avatar !== null && review.avatar !== '')) { %>
+                    <img src="<%= review.avatar%>" alt="User Avatar" class="avatar">
+                <% } else { %>
+                     <img src="/assets/user.png" alt="User Avatar" class="avatar">
+               <% } %>
+                   <!-- fix later -->
+                <div class="user-info">
+                  <span class="username"><%= review.username %></span>
+                  <span class="time-ago">(<%= review.daysAgo %> days ago)</span>
+                </div>
+                <% if (currentUser && currentUser.email === review.userEmail) { %>
+                  <a class="edit-review-btn" href="/rating/item/<%= item._id %>?mode=edit&reviewId=<%= review.id %>">Edit</a>
+                  <button class="delete-review-btn" data-review-id="<%= review.id %>">🗑️ Delete</button>
+                <% } %>
+              </div>
+
+              <div class="comment-rating">
+                <%= Math.floor(review.rating) %>/5 
+                <span class="stars-bar">
+                    <% 
+                        const fullStars = Math.floor(review.rating);
+                    %>
+                    <% for (let i = 1; i <= fullStars; i++) { %>
+                        ★
+                    <% } %>
+                    <%const defaultStars = 5 - fullStars;%>
+
+                    <% for (let j = 1; j <= defaultStars; j++) { %>
+                      ☆
+                    <% } %>
+                </span>
+              </div>
+              <p class="title-comment"><%= review.title %></p>
+              <p class="comment-text"><%= review.text %></p>
+              <% if (review.image) { %>
+                <img src="<%= review.image %>" alt="Review image" style="max-width: 100%; margin-top: 10px; border-radius: 8px;">
+              <% } %>
+            </div>
+          <% }) %>
+        </div> 
+    </div>
+</main>
+
+<%- include('../components/footer.ejs') %>
+
+<script src="/js/toggleNavbar.js"></script>
+<script src="/js/item.js"></script>
+<script src="/js/toggleRatingForm.js"></script>
+<script src="/js/rating.js"></script>
+<script>
+    const allReviews = JSON.parse(`<%- JSON.stringify(review) %>`);
+
+    const openPicker = document.getElementById("openImagePicker");
+    const imageInput = document.getElementById("imageInput");
+    const preview = document.getElementById("imagePreview");
+
+    openPicker.addEventListener("click", () => {
+        imageInput.click();
+    });
+
+    imageInput.addEventListener("change", () => {
+        renderImages();
+    });
+
+    document.querySelectorAll('.fill').forEach(fill => {
+        fill.style.width = fill.dataset.width + '%';
+    });
+
+    function renderImages() {
+        preview.innerHTML = ""; // Clear previous previews
+
+        if (imageInput.files && imageInput.files[0]) {
+            const file = imageInput.files[0];
+            
+            const wrapper = document.createElement("div");
+            wrapper.classList.add("image-wrapper");
+
+            const img = document.createElement("img");
+            img.src = URL.createObjectURL(file);
+
+            const removeBtn = document.createElement("button");
+            removeBtn.innerHTML = "✖";
+            removeBtn.classList.add("remove-image");
+
+            removeBtn.addEventListener("click", () => {
+                imageInput.value = "";
+                renderImages();
+            });
+
+            wrapper.appendChild(img);
+            wrapper.appendChild(removeBtn);
+            preview.appendChild(wrapper);
+        }
+    }
+</script>
+
+<!-- DELETE CONFIRM MODAL -->
+<div id="deleteConfirmModal" class="modal">
+  <div class="modal-content">
+    <h3>Confirm Deletion</h3>
+    <p id="deleteMessage">Are you sure you want to delete this review? This action cannot be undone.</p>
+
+    <div class="modal-buttons">
+      <button id="cancelDelete" class="cancel-delete-btn">Cancel</button>
+      <button id="confirmDelete" class="confirm-delete-btn">Delete</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

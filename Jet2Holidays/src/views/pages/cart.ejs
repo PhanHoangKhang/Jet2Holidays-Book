@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jet2Holidays Bookstore</title>
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="stylesheet" href="/css/cart.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/footer.css">
+</head>
+<body>
+   <%- include('../components/navbar.ejs') %>
+
+  <main>
+    <p class="cart-title">Cart</p>
+
+    <div class="cart-section">
+
+        <div class="cart-subtitle">
+            <p>Item</p>
+            <p>Title</p>
+            <p>Price</p>
+            <p>Quantity</p>
+            <p>Total</p>
+        </div>
+
+        <!-- Render cart items dynamically if provided -->
+        <div id="cart-items">
+            
+        </div>
+
+        <div class="continue-shopping">
+            <a href="/shopping">Continue Shopping !</a>
+        </div>
+
+        <div class="cart-summary">
+            <a href="/shopping" class="back">Back to shopping</a>
+
+            <div class="total">
+                <p>
+                    <strong>Cart total:</strong>
+                    <span id="cart-total">
+                        
+                    </span>
+                </p>
+                <br>
+                <a href="/checkout" class="checkout">Proceed to checkout</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="suggestion-books">
+      <p class="title">Suggestion For You</p>
+      <div class="all-list">
+          <% if (products && products.length > 0) { %>
+            <% products.slice(0, 4).forEach(product => { %>
+                <a href="/shopping/item/<%= product._id %>" >
+                  <img src="<%= product.image %>" alt="<%= product.title %>">
+                  <p><%= product.title %></p>
+                  <p><%= ratingMap[product.title] %> / 5.0 
+                    <span class="stars">★</span>
+                  </p>
+                  <p><%= product.price.toLocaleString() %> VND</p>
+                </a>
+            <% }) %>
+          <% } else { %>
+              <p class="no-products">No products found.</p>
+          <% } %>
+      </div>
+    </div>
+  </main>
+
+  <%- include('../components/footer.ejs') %>
+
+  <script src="/js/toggleNavbar.js"></script>
+  <script src="/js/cart.js"></script>
+</body>
+</html>

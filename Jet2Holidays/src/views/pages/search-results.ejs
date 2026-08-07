@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Results - Jet2Holidays Bookstore</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/assets/logo.png">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/community.css">
+  <link rel="stylesheet" href="/css/navbar.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  
+  <%- include('../components/user-injection.ejs') %>
+</head>
+<body>
+
+  <%- include('../components/navbar.ejs') %>
+
+  <main>
+    <div class="container">
+      <!-- Breadcrumb -->
+      <section class="breadcrumb">
+        <ul>
+          <li>
+            <a href="/">
+              <img src="/assets/home.png" alt="Home">
+              <strong>Home</strong>
+            </a>
+          </li>
+          <li>
+            <a href="/forum">
+              <strong>Forum</strong>
+            </a>
+          </li>
+          <li>
+            <strong>Search Results</strong>
+          </li>
+        </ul>
+      </section>
+
+      <div class="community-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+          <div class="filter-section">
+            <h3>Filter by Community</h3>
+            <ul class="filter-list">
+              <li class="filter-item">
+                <a href="/forum/search?q=<%= searchQuery %>" class="filter-link <%= !communityFilter ? 'active' : '' %>">
+                  All Communities
+                </a>
+              </li>
+              <% communities.forEach(community => { %>
+                <li class="filter-item">
+                  <a href="/forum/search?q=<%= searchQuery %>&community=<%= community.id %>" 
+                     class="filter-link <%= communityFilter === community.id ? 'active' : '' %>">
+                    <%= community.name %>
+                  </a>
+                </li>
+              <% }) %>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- Main Content -->
+        <section class="main-content">
+          <div class="search-header">
+            <h1>Search Results</h1>
+            <form action="/forum/search" method="GET" class="search-form">
+              <input 
+                type="text" 
+                name="q" 
+                placeholder="Search threads, posts, or authors..." 
+                value="<%= searchQuery %>"
+                class="search-input"
+                required
+              >
+              <% if (communityFilter) { %>
+                <input type="hidden" name="community" value="<%= communityFilter %>">
+              <% } %>
+              <button type="submit" class="search-button">Search</button>
+            </form>
+            
+            <% if (searchQuery) { %>
+              <p class="search-info">
+                Found <strong><%= results.length %></strong> result<%= results.length !== 1 ? 's' : '' %> for "<%= searchQuery %>"
+                <% if (communityFilter) { %>
+                  in <%= communities.find(c => c.id === communityFilter)?.name || 'Unknown Community' %>
+                <% } %>
+              </p>
+            <% } %>
+          </div>
+
+          <section class="threads">
+            <% if (results.length === 0) { %>
+              <div class="no-results">
+                <img src="/assets/search-icon.png" alt="No results" class="no-results-icon">
+                <h3 class="no-results-title">No results found</h3>
+                <p class="no-results-text">Try searching with different keywords or check your spelling</p>
+              </div>
+            <% } else { %>
+              <% results.forEach(result => { %>
+                <a href="/forum/discussion/<%= result.communityId %>/thread/<%= result._id %>" class="thread-link">
+                  <div class="thread-item">
+                    <img src="<%= result.author?.avatar || '/assets/user.png' %>" alt="User Avatar" class="thread-avatar">
+                    <div class="thread-content">
+                      <h3 class="thread-title"><%- highlightText(result.title, searchQuery) %></h3>
+                      <div class="thread-meta">
+                        <span><strong>Author:</strong> <span class="author-name"><%- highlightText(result.author?.name || result.author, searchQuery) %></span></span>
+                        <span><strong>Type:</strong> <%= communities.find(c => c.id === result.communityId)?.name || 'Unknown' %></span>
+                      </div>
+                      <p class="thread-date">Created: <%= result.createdAt %></p>
+                      <% if (result.content && result.content.toLowerCase().includes(searchQuery.toLowerCase())) { %>
+                        <p class="thread-preview-text"><%- highlightText(result.content.substring(0, 150), searchQuery) %>...</p>
+                      <% } %>
+                    </div>
+                    <div class="thread-stats">
+                      <div class="stat-item">
+                        <img src="/assets/eye.png" alt="Views">
+                        <span><%= result.views %></span>
+                      </div>
+                      <div class="stat-item">
+                        <img src="/assets/like.png" alt="Likes">
+                        <span><%= result.likes %></span>
+                      </div>
+                      <div class="stat-item">
+                        <img src="/assets/chat.png" alt="Comments">
+                        <span><%= result.comments %></span>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              <% }) %>
+            <% } %>
+          </section>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <%- include('../components/footer.ejs') %>
+
+  <script src="/js/toggleNavbar.js"></script>
+  <script src="/js/currentUser.js"></script>
+</body>
+</html>

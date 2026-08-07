@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jet2Holidays Bookstore - Sign Up</title>
+
+  <link rel="icon" type="image/png" href="/assets/logo.png">
+  <link rel="stylesheet" href="/css/navbar.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/signup.css">
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <%- include('../../components/navbar.ejs') %>
+
+  <main>
+    <div class="image-title">
+        <img src="/assets/logo.png">
+        <div class="login-title">
+            <p id="sub-title">Jet2Holidays <br> Book store</p>
+        </div>
+    </div>
+
+    <div class="login-form">
+        <p class="title-login">Sign Up</p>
+
+        <!-- Change action to your signup POST route -->
+        <form action="/auth/signup" method="post" id="signupForm">
+            <section>
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" placeholder="Username..." required>
+                <small class="error-text" id="usernameError"></small>
+            </section>
+
+            <section>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="Email..." required>
+                <small class="error-text" id="emailError"></small>
+            </section>
+
+            <section>
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" placeholder="Password..." required>
+                <div id="passwordError" class="password-rules">
+                    <p data-rule="length">• At least 8 characters</p>
+                    <p data-rule="number">• At least 1 number</p>
+                    <p data-rule="lower">• At least 1 lowercase letter</p>
+                    <p data-rule="upper">• At least 1 uppercase letter</p>
+                </div>
+            </section>
+
+            <% if (error) { %>
+                <div class="error-message" id="errorMessage">
+                    <p><%= error %></p>
+                </div>
+            <% } %>
+
+            <button type="submit" id="signup-btn">Sign Up</button>
+        </form>
+
+
+        <hr>
+
+        <div class="haveaccount">
+            <a href="/auth/login">Already have an account?</a>
+        </div> 
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <%- include('../../components/footer.ejs') %>
+
+  <script src="/js/toggleNavbar.js"></script>
+  <script src="/js/signup.js"></script>
+</body>
+</html>

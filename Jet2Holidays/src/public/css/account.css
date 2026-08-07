@@ -1,0 +1,352 @@
+:root {
+  --bg-color: #F0F0F0;
+  --header-color: #263650;
+  --title-color: #f5f3c1;
+  --white-text: #CFD8EC;
+}
+
+main a {
+  margin-left: 50px;
+  color: #4aa3ff;
+  text-decoration: none;
+}
+
+main a:hover {
+  text-decoration: underline;
+}
+
+main {
+  margin-top: 120px;
+}
+
+.account-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 10px auto;
+  padding: 20px;
+}
+
+.account-container h1 {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.breadcrumb {
+  margin-bottom: 20px;
+  margin-top: 30px;
+}
+
+.breadcrumb ul {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.breadcrumb li {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  color: #333;
+}
+
+.breadcrumb li:first-child {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+}
+
+.breadcrumb li img {
+  width: 20px;
+  height: 20px;
+  vertical-align: sub;
+  margin-right: 10px;
+}
+
+.breadcrumb li a {
+  text-decoration: none;
+  color: #333;
+  margin-left: 5px;
+}
+
+.breadcrumb li a:hover {
+  color: #007bff;
+}
+
+.breadcrumb li:not(:first-child)::before {
+  content: ">";
+  margin-right: 10px;
+  color: #666;
+}
+
+.account-card {
+  display: flex;
+  gap: 30px;
+  background: white;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+
+.profile-left {
+  width: 250px;
+  text-align: center;
+}
+
+.avatar-circle {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: #303F9F;
+  color: white;
+  font-size: 45px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 15px;
+  font-weight: 600;
+}
+
+.full-name {
+  font-size: 20px;
+  margin-top: 10px;
+}
+
+.role-tag {
+  margin-top: 5px;
+  color: #777;
+}
+
+.profile-right {
+  flex: 1;
+}
+
+.profile-right h2 {
+  margin-bottom: 20px;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 8px;
+}
+
+.profile-right button {
+    border: none;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.detail-row {
+  margin-bottom: 15px;
+}
+
+.detail-row .changePassword {
+  color: #4aa3ff;
+  text-decoration: none;
+}
+
+.detail-row .changePassword:hover {
+  text-decoration: underline;
+}
+
+.detail-row span {
+  font-weight: 600;
+  display: block;
+}
+
+.logout-link {
+  margin-top: 20px;
+  display: inline-block;
+  background: #E63946;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.logout-link:hover {
+  background: #B72E3A;
+}
+
+#edit-info-btn {
+  padding: 10px 15px;
+  background-color: var(--header-color);
+  color: var(--title-color);
+  border-radius: 5px;
+}
+
+#delete-account-btn {
+  padding: 10px 15px;
+  background-color: #e74c3c;
+  color: white;
+  border-radius: 5px;
+  margin-top: 10px;
+}
+
+#delete-account-btn:hover {
+  background-color: #c0392b;
+}
+
+.avatar-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar-circle {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: #222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.avatar-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-circle span {
+  font-size: 52px;
+  font-weight: bold;
+  color: white;
+}
+
+.change-avatar-btn {
+  padding: 8px 18px;
+  border-radius: 20px;
+  background: transparent;
+  border: 1px solid #aaa;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  background-color: #263650;
+}
+
+.avatar-save-btn {
+  padding: 8px 18px;
+  border-radius: 20px;
+  background: #1db954;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.avatar-save-btn:hover {
+  background: #1ed760;
+}
+
+@media (max-width: 900px) {
+  .account-container {
+    padding: 15px;
+  }
+
+  .account-card {
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .profile-left {
+    width: 200px;
+  }
+
+  .avatar-circle {
+    width: 110px;
+    height: 110px;
+  }
+
+  .full-name {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  main {
+    margin-top: 90px;
+  }
+
+  main a {
+    margin-left: 0;
+  }
+
+  .breadcrumb ul {
+    flex-wrap: wrap;
+    gap: 5px;
+    font-size: 14px;
+  }
+
+  .account-container {
+    padding: 12px;
+  }
+
+  .account-container h1 {
+    font-size: 24px;
+  }
+
+  .account-card {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .profile-left {
+    width: 100%;
+  }
+
+  .profile-right {
+    width: 100%;
+  }
+
+  .profile-right h2 {
+    text-align: center;
+  }
+
+  .detail-row span {
+    font-size: 14px;
+  }
+
+  #edit-info-btn {
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  #delete-account-btn {
+    width: 100%;
+  }
+
+  .logout-link {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 400px) {
+  .avatar-circle {
+    width: 100px;
+    height: 100px;
+  }
+
+  .avatar-circle span {
+    font-size: 40px;
+  }
+
+  .full-name {
+    font-size: 16px;
+  }
+
+  .role-tag {
+    font-size: 13px;
+  }
+
+  .change-avatar-btn,
+  .avatar-save-btn {
+    width: 100%;
+  }
+}

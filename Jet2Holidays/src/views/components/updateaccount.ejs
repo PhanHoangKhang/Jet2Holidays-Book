@@ -1,0 +1,22 @@
+<!-- EDIT INFO MODAL -->
+<div id="edit-modal" class="modal">
+  <div class="modal-content">
+      <h3>Edit Your Information</h3>
+
+      <form action="/auth/account/update" method="POST">
+
+          <label>Username</label>
+          <input type="text" name="username" value="<%= user.username %>" required>
+
+          <label>Description</label>
+          <input type="text" name="description" value="<%= user.description %>" required>
+
+          <div class="modal-buttons">
+              <button type="button" id="cancel-edit" class="cancel-btn">Cancel</button>
+              <button type="submit" class="add-btn">Save Changes</button>
+          </div>
+
+      </form>
+  </div>
+</div>
+<script src="/js/editModal.js"></script>

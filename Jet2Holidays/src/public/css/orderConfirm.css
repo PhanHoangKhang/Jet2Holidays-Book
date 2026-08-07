@@ -1,0 +1,24 @@
+.update-status-form {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.update-status-form select {
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.update-status-form button {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: none;
+  background: #2d3748;
+  color: white;
+  cursor: pointer;
+}
+
+.update-status-form button:hover {
+  background: #1a202c;
+}

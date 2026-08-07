@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Orders</title>
+
+    <link rel="icon" type="image/png" href="/assets/logo.png" />
+    <link rel="stylesheet" href="/css/navbar.css" />
+    <link rel="stylesheet" href="/css/footer.css" />
+    <link rel="stylesheet" href="/css/payment.css" />
+
+    <style>
+      main {
+        margin-top: 120px;
+      }
+    </style>
+  </head>
+  <body>
+    <%- include('../components/navbar.ejs') %>
+    <main class="payment-container">
+    <div class="payment-card horizontal">
+        
+        <div class="qr-section">
+        <h1>Scan to Pay</h1>
+        <div class="qr-box">
+            <img src="<%= qrUrl %>" alt="VietQR Payment">
+        </div>
+        </div>
+
+        <div class="info-section">
+        <div class="order-info">
+            <p><strong>Order ID:</strong> <%= order._id %></p>
+            <p class="amount"><%= order.total.toLocaleString() %> VND</p>
+        </div>
+
+        <div class="transfer-info">
+            <p>Payment Reference:</p>
+            <strong>ORDER_<%= order._id %></strong>
+        </div>
+
+        <p class="note">
+            After payment, please wait for admin to confirm your order
+        </p>
+
+        <a href="/orders" class="back-orders">Back to your order</a>
+        </div>
+
+    </div>
+    </main>
+
+    <%- include('../components/footer.ejs') %>
+  </body>
+</html>

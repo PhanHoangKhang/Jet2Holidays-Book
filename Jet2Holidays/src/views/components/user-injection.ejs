@@ -1,0 +1,14 @@
+<!-- Inject user data for client-side JavaScript -->
+<script>
+    <% if (user) { %>
+        window.user = {
+            id: '<%= user.id || user._id %>',
+            _id: '<%= user._id || user.id %>',
+            username: '<%= user.username %>',
+            email: '<%= user.email %>',
+            role: '<%= user.role %>'
+        };
+    <% } else { %>
+        window.user = null;
+    <% } %>
+</script>

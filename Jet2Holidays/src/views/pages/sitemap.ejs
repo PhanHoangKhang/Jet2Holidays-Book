@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sitemap - Jet2Holidays Bookstore</title>
+
+  <link rel="icon" href="/assets/logo.png">
+  <link rel="stylesheet" href="/css/navbar.css">
+  <link rel="stylesheet" href="/css/footer.css">
+
+  <style>
+    .sitemap {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 20px;
+      margin-top: 130px;
+    }
+
+    .sitemap h1 {
+      margin-bottom: 20px;
+    }
+
+    .sitemap h2 {
+      margin-top: 30px;
+      border-left: 5px solid #2c7be5;
+      padding-left: 10px;
+      font-size: 20px;
+    }
+
+    .sitemap ul {
+      list-style: none;
+      padding-left: 20px;
+    }
+
+    .sitemap li {
+      margin: 8px 0;
+    }
+
+    .sitemap a {
+      text-decoration: none;
+      color: #2c7be5;
+      font-weight: 500;
+    }
+
+    .sitemap a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <%- include('../components/navbar.ejs') %>
+
+  <main class="sitemap">
+    <h1>HTML Sitemap</h1>
+    <p>This sitemap provides an overview of all publicly accessible pages on Jet2Holidays Bookstore.</p>
+
+    <% sections.forEach(section => { %>
+      <h2><%= section.title %></h2>
+      <ul>
+        <% section.pages.forEach(page => { %>
+          <li>
+            <a href="<%= page.url %>">
+              <%= page.name %>
+            </a>
+          </li>
+        <% }) %>
+      </ul>
+    <% }) %>
+  </main>
+
+  <%- include('../components/footer.ejs') %>
+
+</body>
+</html>

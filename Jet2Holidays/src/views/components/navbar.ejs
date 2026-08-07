@@ -1,0 +1,105 @@
+<link rel="stylesheet" href="/css/navbar.css">
+
+<header>
+    <div class="left-section">
+      <div class="logo-title">
+        <a href="/">
+          <img src="/assets/logo.png" width="60" height="60" alt="Jet2Holidays Logo">
+          <p id="title-name">Jet2Holidays <br> Book store</p>
+        </a>
+      </div>
+
+      <div class="navigation">
+        <a href="/">Home</a>
+        <a href="/shopping">Books</a>
+        <a href="/forum">Discussion</a>
+      </div>
+    </div>
+
+    <nav>
+      <div class="search-field">
+        <div class="search-nav">
+          <a href="/">Home</a>
+          <a href="/shopping">Books</a>
+          <a href="/forum">Discussion</a>
+        </div>
+        <form class="search-point" action="/shopping" method="GET">
+          <input type="search" placeholder="Search for books" name="search">
+          <button type="submit"><img src="/assets/search-icon.png"></button>
+        </form>
+      </div>
+
+      <div class="user-actions">
+        <a href="/cart" class="section-cart">
+          <img src="/assets/cart.png">
+          <span class="cart-num">0</span>
+        </a>
+
+        <% if (user) { %>
+            <!-- Show user info when logged in -->
+            <div class="user-dropdown">
+              <div class="account-info">
+                 <% if (user.avatar) { %>
+                  <span class="acc-img"><img src="<%= user.avatar %>" alt="avatar" class='img-avatar'></span>
+                 <% } else { %>
+                  <span class="acc-img"><%= user.username.trim().charAt(0).toUpperCase() %></span>
+                 <% } %>
+                <p id="username"><%= user.username %></p>
+              </div>
+              <div class="dropdown-content">
+                  <a href="/auth/account">My Account</a>
+                  <a href="/orders">My Orders</a>
+                  <% if (user.role === 'admin') { %>
+                    <a href="/admin">Admin Panel</a>
+                  <% } %>
+                  <a href="/forum/my-discussions">My Discussions</a>
+                  <button id="add-modal-btn">Log Out</button>
+              </div>
+          </div>
+        <% } else { %>
+            <!-- Show sign in button when NOT logged in -->
+            <a href="/auth/login" class="btn">Sign In</a>
+        <% } %>
+    </div>
+
+    </nav>
+
+    <div class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <%- include('./logOutModal.ejs') %>
+</header>
+
+<script src="/js/logOutModal.js"></script>
+<script src="/js/toggleNavbar.js"></script>
+<script>
+  function updateCartCount() {
+    const cartNumEl = document.querySelector(".cart-num");
+    if (!cartNumEl) return;
+
+    const cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+
+    let total = 0;
+
+    if (Array.isArray(cartItems)) {
+      cartItems.forEach(item => {
+        // nếu có quantity thì cộng quantity
+        if (item.quantity) {
+          total += 1;
+        }
+      });
+    }
+
+    cartNumEl.textContent = total;
+  }
+
+  // chạy khi load trang
+  document.addEventListener("DOMContentLoaded", updateCartCount);
+
+  // expose function nếu bạn muốn gọi lại sau khi add/remove item
+  window.updateCartCount = updateCartCount;
+</script>
+

@@ -1,0 +1,288 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+  --bg-color: #F0F0F0;
+  --header-color: #263650;
+  --title-color: #f5f3c1;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: 'Poppins', sans-serif;
+}
+
+main {
+    height: 650px;
+    display: flex;
+    border: 2px solid black;
+    border-collapse: collapse;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+a {
+    text-decoration: none;
+}
+
+.admin-menu {
+    width: 20%;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.admin-menu div:nth-child(1) {
+  height: 80%;
+}
+
+.admin-menu div:nth-child(2) {
+  height: 20%;
+}
+
+#add-modal-btn {
+    text-decoration: none;
+    color: #fff;
+    background-color: #e74c3c;
+    border: none;
+    cursor: pointer;
+    padding: 15px 12px;
+}
+
+#add-modal-btn:hover {
+    background: greenyellow;
+}
+
+.account-and-logout {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.account-and-logout a {
+  background-color: #4aa3ff;
+  color: #fff;
+  padding: 10px 15px;
+}
+
+.item-menu {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-content {
+    width: 80%;
+}
+
+.admin-menu, .menu-content {
+    border: 1px solid black;
+    overflow: auto;
+}
+
+.item-menu a {
+    background-color: var(--header-color);
+    color: var(--title-color);
+    text-decoration: none;
+    padding: 15px 20px;
+    margin-top: 20px;
+}
+
+.admin-search-book {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 40px;
+  justify-content: space-between;
+}
+
+.search-field {
+  position: relative;
+  display: inline-block;
+}
+
+.search-field input {
+  padding: 14px 45px 14px 20px; 
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  width: 285px;
+}
+
+/* Style the clear button (X) that appears in search inputs */
+.search-field input[type="search"]::-webkit-search-cancel-button {
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  width: 18px;
+  background-image: url('../assets/delete-icon.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  margin-right: 8px;
+  padding-right: 8px;
+  border-right: 1px solid #ccc;
+}
+
+.search-field img {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 25px;
+  height: 25px;
+  cursor: pointer;
+}
+
+.addBtn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 2px solid black;
+    margin: 20px 35px;
+}
+
+.addBtn p {
+    font-weight: bold;
+    font-size: 22px;
+}
+
+.addBtn .add-btn-book {
+    background-color: green;
+    color: white;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.cart-item {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr 1fr;
+    align-items: center;
+    text-align: center;
+    padding: 20px 50px;
+    background-color: #fff;
+    border-bottom: 1px solid #ddd;
+    color: black;
+}
+
+.cart-item img {
+    width: 80px;
+    height: auto;
+    margin: 0 auto;
+}
+
+.delete {
+  cursor: pointer;
+  width: 10px;
+  height: 10px;
+}
+
+.delete:hover {
+  scale: calc(1.1);
+}
+
+.sort-add {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 30px;
+}
+
+.sort-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.sort-bar select {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+@media (max-width: 992px) {
+
+  main {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .admin-menu {
+    width: 100%;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 15px 0;
+  }
+
+  .admin-menu a {
+    margin: 10px;
+    padding: 12px 18px;
+  }
+
+  .menu-content {
+    width: 100%;
+  }
+
+  .cart-item {
+    grid-template-columns: 1fr 1fr 1fr;
+    padding: 15px 20px;
+  }
+
+  .cart-item img {
+    width: 60px;
+  }
+}
+
+@media (max-width: 600px) {
+
+  main {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .admin-menu {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .admin-menu a {
+    width: 90%;
+    margin: 10px auto;
+  }
+
+  .addBtn {
+    flex-direction: column;
+    gap: 15px;
+    margin: 15px 20px;
+    text-align: center;
+  }
+
+  .cart-item {
+    grid-template-columns: 1fr;
+    row-gap: 12px;
+    padding: 15px;
+    text-align: center;
+  }
+
+  .cart-item img {
+    width: 70px;
+  }
+
+  .sort-add {
+    flex-direction: column;
+    gap: 15px;
+    margin: 0 20px;
+  }
+}

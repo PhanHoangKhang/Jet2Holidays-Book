@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jet2Holidays Bookstore</title>
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/admin/onlyAdmin.css">
+</head>
+<body>
+    <%- include('../../components/navbar.ejs') %>
+    <main class="access-denied-wrapper">
+        <div class="access-card">
+            <div class="icon">🚫</div>
+            <h1>Access Denied</h1>
+            <p class="subtitle">This page is restricted</p>
+
+            <p class="message">
+            Only <strong>administrators</strong> are allowed to access this page.
+            <br />
+            If you believe this is a mistake, please contact the system administrator.
+            </p>
+
+            <div class="actions">
+                <a href="/" class="btn btn-primary">Go back to Home</a>
+            </div>
+        </div>
+    </main>
+    <%- include('../../components/footer.ejs') %>
+</body>
+</html>

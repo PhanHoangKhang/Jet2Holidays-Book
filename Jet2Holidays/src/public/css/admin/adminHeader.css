@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --bg-color: #F0F0F0;
+  --header-color: #263650;
+  --title-color: #f5f3c1;
+}
+
+body {
+  background-color: var(--bg-color);
+  font-family: 'Poppins', sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
+
+header {
+  background-color: var(--header-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center; 
+  padding: 20px 65px;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 100;
+}
+
+main {
+    margin-top: 175px;
+}
+
+.logo-title a {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 15px;
+}
+.logo-title img {
+    border-radius: 10px;
+}
+
+#title-name, .admin-panel {
+  color: var(--title-color);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.admin-panel {
+    font-size: 25px;
+}
+
+@media (max-width: 992px) {
+  header {
+    padding: 15px 35px;
+  }
+
+  main {
+    margin-top: 150px;
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 20px;
+    padding: 12px 20px;
+    text-align: center;
+  }
+
+  #title-name {
+    font-size: 16px;
+  }
+
+  .admin-panel {
+    font-size: 18px;
+  }
+
+  main {
+    margin-top: 200px;
+  }
+}

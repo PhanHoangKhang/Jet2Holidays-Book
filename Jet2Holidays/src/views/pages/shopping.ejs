@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jet2Holidays Bookstore - Checkout</title>
+
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="stylesheet" href="/css/shopping.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/footer.css">
+</head>
+<body>
+
+ <%- include('../components/navbar.ejs') %>
+
+<main>
+    <div class="menu-book">
+        <div class="menu-book-title">
+            <p>Menu</p>
+        </div>
+        <div class="menu-categories">
+            <a href="/shopping?feature=best-seller">Best seller</a>
+            <a href="/shopping?feature=new-in">New In</a>
+            <a href="/shopping?feature=all-books">All books</a>
+        </div>
+    </div>
+
+    <div class="breadcrumb">
+          <ul>
+            <li>
+              <a href="/">
+                <img src="/assets/home.png">
+                <strong>Home</strong>
+              </a>
+            </li>
+            <li>Shopping</li>
+          </ul>
+    </div>
+    
+    <div class="product">
+        <div class="menu-product">
+            <h3>Filter By:</h3>
+            <br>
+            <br>
+            <div>
+                <p class="title-menu">Price:</p>
+                <label><input type="checkbox" class="filter" value="0-50000"> < 50000 VND</label>
+                <label><input type="checkbox" class="filter" value="50000-100000"> 50000 - 100000 VND</label>
+                <label><input type="checkbox" class="filter" value="100000-200000"> 100000 - 200000 VND</label>
+                <label><input type="checkbox" class="filter" value="200000-300000"> 200000 - 300000 VND</label>
+                <label><input type="checkbox" class="filter" value="300000-999999"> > 300000 VND</label>
+            </div>
+            <br>
+            <br>
+            <div class="rating-menu">
+                <p class="title-menu">Rating:</p>
+                <label><input type="checkbox" class="filter-rate" value="4-5">4 - 5 <span class="stars-bar">★</span></label>
+                <label><input type="checkbox" class="filter-rate" value="3-4">3 - 4 <span class="stars-bar">★</span></label>
+                <label><input type="checkbox" class="filter-rate" value="2-3">2 - 3 <span class="stars-bar">★</span></label>
+                <label><input type="checkbox" class="filter-rate" value="1-2">1 - 2 <span class="stars-bar">★</span></label>
+            </div>
+            <br>
+            <br>
+            <div class="category-class">
+                <p class="title-menu">Category:</p>
+                <label><input type="checkbox" class="filter-category" value="Productivity"> Productivity</label>
+                <label><input type="checkbox" class="filter-category" value="Psychology"> Psychology</label>
+                <label><input type="checkbox" class="filter-category" value="Self-help"> Self-help</label>
+                <label><input type="checkbox" class="filter-category" value="Finance"> Finance</label>
+                <label><input type="checkbox" class="filter-category" value="History"> History</label>
+                <label><input type="checkbox" class="filter-category" value="Business"> Business</label>
+            </div>
+            <br>
+            <br>
+        </div>
+
+        <div class="product-display">
+            <div class="product-title">
+                <p>
+                    <% if (searchQuery) { %>
+                        Search For: <span><%= searchQuery %></span>
+                    <% } else if (featureQuery) { %>
+                        <% if (featureQuery === 'best-seller') { %>
+                            Best Seller
+                        <% } else if (featureQuery === 'new-in') { %>
+                            New In
+                        <% } else if (featureQuery === 'all-books') { %>
+                            All Books
+                        <% } %>
+                    <% } else { %>
+                        All Books
+                    <% } %>
+                </p>
+
+                <div class="sort-bar">
+                  <label for="sort">Sort by:</label>
+                  <select id="sort">
+                      <option value="az">A → Z</option>
+                      <option value="za">Z → A</option>
+                      <option value="priceAsc">Price ↑</option>
+                      <option value="priceDesc">Price ↓</option>
+                      <option value="ratingAsc">Rating ↑</option>
+                      <option value="ratingDesc">Rating ↓</option>
+                  </select>
+                </div>
+            </div>
+
+            <p id="no-results">
+                No products match your filters.
+            </p>
+            <!-- PRODUCT LIST (Dynamic Example) -->
+            <div class="product-display-item" id="productDisplay">
+                <% if (products && products.length > 0) { %>
+                    <% products.forEach(product => { %>
+                        <a href="/shopping/item/<%= product._id %>" class="card" data-price="<%= product.price %>" data-rating="<%= ratingMap[product.title] %>" data-category="<%= product.category %>">
+                            <img src="<%= product.image %>" alt="<%= product.title %>" class="product-image">
+                            <p class="card-title"><%= product.title %></p>
+                            <p><%= ratingMap[product.title] %> / 5.0 
+                                <span class="stars">★</span>
+                            </p>
+                            <p class="card-price"><%= product.price.toLocaleString() %> VND</p>
+                        </a>  
+                    <% }) %>
+                <% } else { %>
+                    <p class="no-products">No products found.</p>
+                <% } %>
+            </div>
+            <div id="pagination" class="pagination"></div>
+        </div>
+    </div>
+</main>
+
+<%- include('../components/footer.ejs') %>
+
+<script src="/js/toggleNavbar.js"></script>
+<script src="/js/shopping.js"></script>
+
+</body>
+</html>
